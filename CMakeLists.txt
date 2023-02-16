@@ -15,6 +15,16 @@ else()
   add_link_options(-g -fsanitize=address)
 endif()
 
+option(ENABLE_CPPCHECK "Enable static analysis with cppcheck" OFF)
+if(ENABLE_CPPCHECK)
+  find_program(CPPCHECK cppcheck)
+  if(CPPCHECK)
+    set(CMAKE_CXX_CPPCHECK ${CPPCHECK} --suppress=missingInclude --enable=all)
+  else()
+    message(SEND_ERROR "cppcheck enable but not installed or not found.")
+  endif()
+endif()
+
 add_subdirectory( lib/Catch2-devel)
 ADD_EXECUTABLE(test
   Star.cpp 
