@@ -67,3 +67,6 @@ TEST_CASE( "Testing the star search function" )
 
     REQUIRE(TF);
 }
+TEST_CASE("true"){
+    REQUIRE( true == true);
+}
