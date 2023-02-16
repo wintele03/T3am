@@ -1,0 +1,69 @@
+#include <catch2/catch_test_macros.hpp>
+#include "StarCatalog.h"
+
+TEST_CASE( "Default constructor and vector default size test" )
+{
+    StarCatalog Sc;
+
+    std::string ScName = Sc.getName();
+    REQUIRE(ScName == "Unknown");
+    int size = Sc.getSize();
+    REQUIRE(size == 0);
+}
+
+TEST_CASE( "Testing multiple catalogs" )
+{
+    StarCatalog Sc1;
+    StarCatalog Sc2;
+
+    Sc1.setName("One");
+    Sc2.setName("Two");
+    
+    std::string Name1 = Sc1.getName();
+    REQUIRE(Name1 == "One");
+    std::string Name2 = Sc2.getName();
+    REQUIRE(Name1 == "One");
+    REQUIRE(Name2 == "Two");
+
+}
+TEST_CASE( "Testing the star add function" )
+{
+    StarCatalog Sc;
+    std::unique_ptr<Star> St1 = std::make_unique<Star>();
+    St1->setName("Potato");
+    Sc.addStar(std::move(St1));
+
+    int size = Sc.getSize();
+
+    REQUIRE(size == 1);
+}
+TEST_CASE( "Testing the size function" )
+{
+    StarCatalog Sc;
+    std::unique_ptr<Star> St1 = std::make_unique<Star>();
+    std::unique_ptr<Star> St2 = std::make_unique<Star>();
+    St2->setName("Sun");
+    St1->setName("Potato");
+    Sc.addStar(std::move(St1));
+    Sc.addStar(std::move(St2));
+
+    int size = Sc.getSize();
+
+    REQUIRE(size == 2);
+}
+TEST_CASE( "Testing the star search function" )
+{
+    StarCatalog Sc;
+    //Star St1;
+    //Star St2;
+    std::unique_ptr<Star> St1 = std::make_unique<Star>();
+    std::unique_ptr<Star> St2 = std::make_unique<Star>();
+    St2->setName("Sun");
+    St1->setName("Potato");
+    Sc.addStar(std::move(St1));
+    Sc.addStar(std::move(St2));
+
+    bool TF = Sc.searchCatalog("Sun");
+
+    REQUIRE(TF);
+}
