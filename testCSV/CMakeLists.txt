@@ -31,4 +31,10 @@ ADD_EXECUTABLE(test
   CSVRead.h CSVRead.cpp
   testFile.cpp
 )
+
+ADD_EXECUTABLE(print
+  CSVRead.h CSVRead.cpp
+  outputCSV.cpp
+)
+
 target_link_libraries(test PRIVATE Catch2::Catch2WithMain)

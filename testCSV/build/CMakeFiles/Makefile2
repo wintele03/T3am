@@ -64,6 +64,7 @@ CMAKE_BINARY_DIR = /home/csugrads/engbe061/cs2511/group/project1/T3am/testCSV/bu
 
 # The main recursive "all" target.
 all: CMakeFiles/test.dir/all
+all: CMakeFiles/print.dir/all
 all: lib/Catch2-devel/all
 .PHONY : all
 
@@ -73,6 +74,7 @@ preinstall: lib/Catch2-devel/preinstall
 
 # The main recursive "clean" target.
 clean: CMakeFiles/test.dir/clean
+clean: CMakeFiles/print.dir/clean
 clean: lib/Catch2-devel/clean
 .PHONY : clean
 
@@ -112,8 +114,8 @@ lib/Catch2-devel/src/clean: lib/Catch2-devel/src/CMakeFiles/Catch2WithMain.dir/c
 # Target rules for target CMakeFiles/test.dir
 
 # All Build rule for target.
-CMakeFiles/test.dir/all: lib/Catch2-devel/src/CMakeFiles/Catch2.dir/all
 CMakeFiles/test.dir/all: lib/Catch2-devel/src/CMakeFiles/Catch2WithMain.dir/all
+CMakeFiles/test.dir/all: lib/Catch2-devel/src/CMakeFiles/Catch2.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/build
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/csugrads/engbe061/cs2511/group/project1/T3am/testCSV/build/CMakeFiles --progress-num=98,99,100 "Built target test"
@@ -121,7 +123,7 @@ CMakeFiles/test.dir/all: lib/Catch2-devel/src/CMakeFiles/Catch2WithMain.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/test.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/csugrads/engbe061/cs2511/group/project1/T3am/testCSV/build/CMakeFiles 100
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/csugrads/engbe061/cs2511/group/project1/T3am/testCSV/build/CMakeFiles 97
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/csugrads/engbe061/cs2511/group/project1/T3am/testCSV/build/CMakeFiles 0
 .PHONY : CMakeFiles/test.dir/rule
@@ -136,18 +138,44 @@ CMakeFiles/test.dir/clean:
 .PHONY : CMakeFiles/test.dir/clean
 
 #=============================================================================
+# Target rules for target CMakeFiles/print.dir
+
+# All Build rule for target.
+CMakeFiles/print.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/print.dir/build.make CMakeFiles/print.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/print.dir/build.make CMakeFiles/print.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/csugrads/engbe061/cs2511/group/project1/T3am/testCSV/build/CMakeFiles --progress-num=95,96,97 "Built target print"
+.PHONY : CMakeFiles/print.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/print.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/csugrads/engbe061/cs2511/group/project1/T3am/testCSV/build/CMakeFiles 3
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/print.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/csugrads/engbe061/cs2511/group/project1/T3am/testCSV/build/CMakeFiles 0
+.PHONY : CMakeFiles/print.dir/rule
+
+# Convenience name for target.
+print: CMakeFiles/print.dir/rule
+.PHONY : print
+
+# clean rule for target.
+CMakeFiles/print.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/print.dir/build.make CMakeFiles/print.dir/clean
+.PHONY : CMakeFiles/print.dir/clean
+
+#=============================================================================
 # Target rules for target lib/Catch2-devel/src/CMakeFiles/Catch2.dir
 
 # All Build rule for target.
 lib/Catch2-devel/src/CMakeFiles/Catch2.dir/all:
 	$(MAKE) $(MAKESILENT) -f lib/Catch2-devel/src/CMakeFiles/Catch2.dir/build.make lib/Catch2-devel/src/CMakeFiles/Catch2.dir/depend
 	$(MAKE) $(MAKESILENT) -f lib/Catch2-devel/src/CMakeFiles/Catch2.dir/build.make lib/Catch2-devel/src/CMakeFiles/Catch2.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/csugrads/engbe061/cs2511/group/project1/T3am/testCSV/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95 "Built target Catch2"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/csugrads/engbe061/cs2511/group/project1/T3am/testCSV/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92 "Built target Catch2"
 .PHONY : lib/Catch2-devel/src/CMakeFiles/Catch2.dir/all
 
 # Build rule for subdir invocation for target.
 lib/Catch2-devel/src/CMakeFiles/Catch2.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/csugrads/engbe061/cs2511/group/project1/T3am/testCSV/build/CMakeFiles 95
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/csugrads/engbe061/cs2511/group/project1/T3am/testCSV/build/CMakeFiles 92
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 lib/Catch2-devel/src/CMakeFiles/Catch2.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/csugrads/engbe061/cs2511/group/project1/T3am/testCSV/build/CMakeFiles 0
 .PHONY : lib/Catch2-devel/src/CMakeFiles/Catch2.dir/rule
@@ -168,12 +196,12 @@ lib/Catch2-devel/src/CMakeFiles/Catch2.dir/clean:
 lib/Catch2-devel/src/CMakeFiles/Catch2WithMain.dir/all: lib/Catch2-devel/src/CMakeFiles/Catch2.dir/all
 	$(MAKE) $(MAKESILENT) -f lib/Catch2-devel/src/CMakeFiles/Catch2WithMain.dir/build.make lib/Catch2-devel/src/CMakeFiles/Catch2WithMain.dir/depend
 	$(MAKE) $(MAKESILENT) -f lib/Catch2-devel/src/CMakeFiles/Catch2WithMain.dir/build.make lib/Catch2-devel/src/CMakeFiles/Catch2WithMain.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/csugrads/engbe061/cs2511/group/project1/T3am/testCSV/build/CMakeFiles --progress-num=96,97 "Built target Catch2WithMain"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/csugrads/engbe061/cs2511/group/project1/T3am/testCSV/build/CMakeFiles --progress-num=93,94 "Built target Catch2WithMain"
 .PHONY : lib/Catch2-devel/src/CMakeFiles/Catch2WithMain.dir/all
 
 # Build rule for subdir invocation for target.
 lib/Catch2-devel/src/CMakeFiles/Catch2WithMain.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/csugrads/engbe061/cs2511/group/project1/T3am/testCSV/build/CMakeFiles 97
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/csugrads/engbe061/cs2511/group/project1/T3am/testCSV/build/CMakeFiles 94
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 lib/Catch2-devel/src/CMakeFiles/Catch2WithMain.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/csugrads/engbe061/cs2511/group/project1/T3am/testCSV/build/CMakeFiles 0
 .PHONY : lib/Catch2-devel/src/CMakeFiles/Catch2WithMain.dir/rule

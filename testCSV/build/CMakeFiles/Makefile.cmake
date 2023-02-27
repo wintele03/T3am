@@ -57,6 +57,7 @@ set(CMAKE_MAKEFILE_PRODUCTS
 # Dependency information for all targets:
 set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/test.dir/DependInfo.cmake"
+  "CMakeFiles/print.dir/DependInfo.cmake"
   "lib/Catch2-devel/src/CMakeFiles/Catch2.dir/DependInfo.cmake"
   "lib/Catch2-devel/src/CMakeFiles/Catch2WithMain.dir/DependInfo.cmake"
   )

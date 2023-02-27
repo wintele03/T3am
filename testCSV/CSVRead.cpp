@@ -1,13 +1,10 @@
 #include "CSVRead.h"
 
-#include <iostream>
-#include <fstream>
-#include <vector>
+bool CSVRead::readCSV() {
 
-void CSVRead::readCSV() {
-
+  bool returnVar = false;
   std::vector<std::vector<std::string>> starData;
-  std::ifstream file("csvFile.csv");
+  std::ifstream file("data.csv");
   std::string line;
 
   while (std::getline(file, line)) {
@@ -15,11 +12,20 @@ void CSVRead::readCSV() {
     std::stringstream print(line);
     std::string info;
 
-    while (std::getline(ss, info, ',')) {
+    while (std::getline(print, info, ',')) {
       row.push_back(info);
     }
-
     starData.push_back(row);
   }
+
+  for (auto row : starData) {
+    for (auto info : row) {
+    std::cout << info << ",";
+    }
+  std::cout << std::endl;
+  }
+
+  if (!starData.empty()) { returnVar = true; }
+  return returnVar;
 
 }

@@ -1,14 +1,19 @@
 #pragma once
 
 #include <iostream>
+#include <fstream>
+#include <string>
+#include <vector>
+#include <sstream>
 
 class CSVRead {
   public:
 
 	CSVRead() = default;
-	virtual ~CSVRead() = 0;
+	~CSVRead() = default;
 
-	void readCSV();
+	bool readCSV();
 
   private:
 
+};

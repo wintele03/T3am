@@ -130,6 +130,19 @@ test/fast:
 .PHONY : test/fast
 
 #=============================================================================
+# Target rules for targets named print
+
+# Build rule for target.
+print: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 print
+.PHONY : print
+
+# fast build rule for target.
+print/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/print.dir/build.make CMakeFiles/print.dir/build
+.PHONY : print/fast
+
+#=============================================================================
 # Target rules for targets named Catch2
 
 # Build rule for target.
@@ -161,6 +174,7 @@ CSVRead.o: CSVRead.cpp.o
 # target to build an object file
 CSVRead.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/CSVRead.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/print.dir/build.make CMakeFiles/print.dir/CSVRead.cpp.o
 .PHONY : CSVRead.cpp.o
 
 CSVRead.i: CSVRead.cpp.i
@@ -169,6 +183,7 @@ CSVRead.i: CSVRead.cpp.i
 # target to preprocess a source file
 CSVRead.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/CSVRead.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/print.dir/build.make CMakeFiles/print.dir/CSVRead.cpp.i
 .PHONY : CSVRead.cpp.i
 
 CSVRead.s: CSVRead.cpp.s
@@ -177,7 +192,32 @@ CSVRead.s: CSVRead.cpp.s
 # target to generate assembly for a file
 CSVRead.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/CSVRead.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/print.dir/build.make CMakeFiles/print.dir/CSVRead.cpp.s
 .PHONY : CSVRead.cpp.s
+
+outputCSV.o: outputCSV.cpp.o
+.PHONY : outputCSV.o
+
+# target to build an object file
+outputCSV.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/print.dir/build.make CMakeFiles/print.dir/outputCSV.cpp.o
+.PHONY : outputCSV.cpp.o
+
+outputCSV.i: outputCSV.cpp.i
+.PHONY : outputCSV.i
+
+# target to preprocess a source file
+outputCSV.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/print.dir/build.make CMakeFiles/print.dir/outputCSV.cpp.i
+.PHONY : outputCSV.cpp.i
+
+outputCSV.s: outputCSV.cpp.s
+.PHONY : outputCSV.s
+
+# target to generate assembly for a file
+outputCSV.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/print.dir/build.make CMakeFiles/print.dir/outputCSV.cpp.s
+.PHONY : outputCSV.cpp.s
 
 testFile.o: testFile.cpp.o
 .PHONY : testFile.o
@@ -213,10 +253,14 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... Catch2"
 	@echo "... Catch2WithMain"
+	@echo "... print"
 	@echo "... test"
 	@echo "... CSVRead.o"
 	@echo "... CSVRead.i"
 	@echo "... CSVRead.s"
+	@echo "... outputCSV.o"
+	@echo "... outputCSV.i"
+	@echo "... outputCSV.s"
 	@echo "... testFile.o"
 	@echo "... testFile.i"
 	@echo "... testFile.s"
