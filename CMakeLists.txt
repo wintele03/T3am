@@ -27,9 +27,9 @@ endif()
 
 add_subdirectory( lib/Catch2-devel)
 ADD_EXECUTABLE(test
-  Star.cpp 
+  Star.cpp
   Star.h
-  StarCatalog.h 
+  StarCatalog.h
   StarCatalog.cpp
   test.cpp
 )
