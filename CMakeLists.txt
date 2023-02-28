@@ -25,6 +25,16 @@ if(ENABLE_CPPCHECK)
   endif()
 endif()
 
+set(JSON_BuildTests OFF CACHE INTERNAL "")
+
+add_subdirectory(json)
+
+ADD_EXECUTABLE (jsontest 
+    JsonTest.cpp 
+)
+
+target_link_libraries(jsontest PRIVATE nlohmann_json::nlohmann_json)
+
 add_subdirectory( lib/Catch2-devel)
 ADD_EXECUTABLE(test
   Star.cpp
@@ -33,6 +43,7 @@ ADD_EXECUTABLE(test
   StarCatalog.cpp
   test.cpp
 )
+
 target_link_libraries(test PRIVATE Catch2::Catch2WithMain)
 
 ADD_EXECUTABLE (run

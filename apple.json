@@ -1,0 +1,17 @@
+[
+    {
+        "fruit": "Apple",
+        "size": "Large",
+        "color": "Red"
+    },
+{
+    "fruit": "Banana",
+    "size": "Long",
+    "color": "Yellow"
+},
+{
+    "fruit": "Orange",
+    "size": "Mid",
+    "color": "Orange"
+}
+]
