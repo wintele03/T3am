@@ -9,7 +9,7 @@ TEST_CASE("Insert / remove"){
 }
 
 TEST_CASE("Insert / remove multiple"){
-    BinHeap<int,std::less<>> heap;
+    BinHeap<int,std::greater<>> heap;
     heap.insert(3);
     heap.insert(2);
     heap.insert(5);
@@ -17,15 +17,15 @@ TEST_CASE("Insert / remove multiple"){
     heap.insert(1);
     heap.insert(6);
     auto num = heap.remove();
-    REQUIRE(num == 1);
-    num = heap.remove();
-    REQUIRE(num == 2);
-    num = heap.remove();
-    REQUIRE(num == 3);
-    num = heap.remove();
-    REQUIRE(num == 4);
+    REQUIRE(num == 6);
     num = heap.remove();
     REQUIRE(num == 5);
     num = heap.remove();
-    REQUIRE(num == 6);
+    REQUIRE(num == 4);
+    num = heap.remove();
+    REQUIRE(num == 3);
+    num = heap.remove();
+    REQUIRE(num == 2);
+    num = heap.remove();
+    REQUIRE(num == 1);
 }
