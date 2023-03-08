@@ -7,7 +7,7 @@ template <typename T, typename Comparator=std::less<>>
 class BinHeap
 {
 private:
-    int nextIdx, rootIdx, Size;
+    int nextIdx, rootIdx;
     std::vector<T> heap;
     void floatUp(int Idx);
     void sinkDown(int Idx);
@@ -17,14 +17,19 @@ public:
     ~BinHeap() = default;
     void insert(T item);
     T remove();
+    int getSize();
 };
 template <typename T, typename Comparator>
 BinHeap<T, Comparator>::BinHeap()
-:nextIdx(1), rootIdx(1), Size(64), heap(Size)
+:nextIdx(1), rootIdx(1), heap(128)
 {
 }
 template <typename T, typename Comparator>
 void BinHeap<T, Comparator>::insert(T item){
+    if (heap.size() <= (long unsigned int)nextIdx){
+        auto Size = heap.size() * 2;
+        heap.resize(Size);
+    }
     heap[nextIdx] = item;
     floatUp(nextIdx);
     nextIdx++;
@@ -66,9 +71,6 @@ void BinHeap<T, Comparator>::sinkDown(int Idx){
             sinkDown(rChild);
         }
     }
-    else  if ((lChild >= nextIdx)){
-        return;
-    }
     else if (cmpFunc(heap[lChild], heap[Idx]))
     {
         std::swap(heap[Idx], heap[lChild]);
@@ -79,4 +81,9 @@ void BinHeap<T, Comparator>::sinkDown(int Idx){
     }
     
 
+}
+
+template <typename T, typename Comparator>
+int BinHeap<T,Comparator>::getSize(){
+    return heap.size();
 }
