@@ -43,9 +43,13 @@ ADD_EXECUTABLE(test
   StarCatalog.cpp
   test.cpp
 )
-
+ADD_EXECUTABLE(heapTest
+BinHeap.h
+heapTest.cpp
+)
 target_link_libraries(test PRIVATE Catch2::Catch2WithMain)
-
+target_link_libraries(heapTest PRIVATE Catch2::Catch2WithMain)
 ADD_EXECUTABLE (run
   main.cpp
 )
+
