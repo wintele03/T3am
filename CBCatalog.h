@@ -4,6 +4,7 @@
 #include "fileOutput.h"
 #include "fileInput.h"
 #include <memory>
+#include <string>
 class CBCatalog
 {
 private:
@@ -12,9 +13,12 @@ private:
     std::unique_ptr<fileOutput> output;
     
 public:
-    CBCatalog() = default;
+    CBCatalog();
     ~CBCatalog() = default;
     void insert(CelestialBody body);
     CelestialBody remove();
+    void addFile(std::string fileType, std::string filePath);
+    void makeFile(int firstNum);
 };
+
 
