@@ -1,0 +1,40 @@
+#include "CBCatalog.h"
+#include "BinHeap.h"
+#include "CelestialBody.h"
+#include <catch2/catch_test_macros.hpp>
+
+TEST_CASE("add/remove"){
+CBCatalog catalog;
+CelestialBody body1("Sun", "Star", 5.753, 4.57, -24.26);
+catalog.insert(body1);
+auto body2 = catalog.remove();
+REQUIRE(body2.getMag() == (float)5.753);
+}
+TEST_CASE("ordered insert"){
+CBCatalog catalog;
+CelestialBody body1("Sun", "Star", 5.753, 4.57, -24.63), body2("star1", "Star", -5.753, 7.57, -8.63), body3("star2", "Star", 8.753, 235.57, 64.63), body4("star3", "Star", 6.753, -43.57, -2.63); 
+catalog.insert(body1);
+REQUIRE(catalog.lastInsert == 1);
+catalog.insert(body2);
+REQUIRE(catalog.lastInsert == 1);
+catalog.insert(body3);
+REQUIRE(catalog.lastInsert == 3);
+catalog.insert(body4);
+REQUIRE(catalog.lastInsert == 4);
+}
+TEST_CASE("ordered removal"){
+CBCatalog catalog;
+CelestialBody body1("Sun", "Star", 5.753, 4.57, -24.63), body2("star1", "Star", -5.753, 7.57, -8.63), body3("star2", "Star", 8.753, 235.57, 64.63), body4("star3", "Star", 6.753, -43.57, -2.63); 
+catalog.insert(body1);
+catalog.insert(body2);
+catalog.insert(body3);
+catalog.insert(body4);
+auto body5 = catalog.remove();
+REQUIRE(body5.getMag() == (float)-5.753);
+body5 = catalog.remove();
+REQUIRE(body5.getMag() == (float)5.753);
+body5 = catalog.remove();
+REQUIRE(body5.getMag() == (float)6.753);
+body5 = catalog.remove();
+REQUIRE(body5.getMag() == (float)8.753);
+}

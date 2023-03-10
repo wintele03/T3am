@@ -52,4 +52,10 @@ target_link_libraries(heapTest PRIVATE Catch2::Catch2WithMain)
 ADD_EXECUTABLE (run
   main.cpp
 )
-
+ADD_EXECUTABLE(CatalogTest
+BinHeap.h
+CBCatalog.cpp
+CelestialBody.cpp
+CBCatalogTest.cpp
+)
+target_link_libraries(CatalogTest PRIVATE Catch2::Catch2WithMain)
