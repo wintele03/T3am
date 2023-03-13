@@ -41,12 +41,17 @@ ADD_EXECUTABLE(test
   Star.h
   StarCatalog.h
   StarCatalog.cpp
+  CSVRead.h CSVRead.cpp
   test.cpp
 )
+<<<<<<< HEAD
 ADD_EXECUTABLE(heapTest
 BinHeap.h
 heapTest.cpp
 )
+=======
+
+>>>>>>> CE_iBranch
 target_link_libraries(test PRIVATE Catch2::Catch2WithMain)
 target_link_libraries(heapTest PRIVATE Catch2::Catch2WithMain)
 ADD_EXECUTABLE (run
