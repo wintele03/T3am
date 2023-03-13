@@ -4,7 +4,7 @@ bool CSVRead::readCSV() {
 
   bool returnVar = false;
   std::vector<std::vector<std::string>> starData;
-  std::ifstream file("data.csv");
+  std::ifstream file("../hygdata_v3.csv");
   std::string line;
 
   while (std::getline(file, line)) {

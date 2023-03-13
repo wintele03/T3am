@@ -31,8 +31,10 @@ ADD_EXECUTABLE(test
   Star.h
   StarCatalog.h
   StarCatalog.cpp
+  CSVRead.h CSVRead.cpp
   test.cpp
 )
+
 target_link_libraries(test PRIVATE Catch2::Catch2WithMain)
 
 ADD_EXECUTABLE (run
