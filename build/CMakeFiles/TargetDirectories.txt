@@ -1,0 +1,13 @@
+/home/csugrads/amach013/cs2511/T3am/build/CMakeFiles/jsontest.dir
+/home/csugrads/amach013/cs2511/T3am/build/CMakeFiles/test.dir
+/home/csugrads/amach013/cs2511/T3am/build/CMakeFiles/run.dir
+/home/csugrads/amach013/cs2511/T3am/build/CMakeFiles/edit_cache.dir
+/home/csugrads/amach013/cs2511/T3am/build/CMakeFiles/rebuild_cache.dir
+/home/csugrads/amach013/cs2511/T3am/build/jsonlib/jsonReader/CMakeFiles/edit_cache.dir
+/home/csugrads/amach013/cs2511/T3am/build/jsonlib/jsonReader/CMakeFiles/rebuild_cache.dir
+/home/csugrads/amach013/cs2511/T3am/build/lib/Catch2-devel/CMakeFiles/edit_cache.dir
+/home/csugrads/amach013/cs2511/T3am/build/lib/Catch2-devel/CMakeFiles/rebuild_cache.dir
+/home/csugrads/amach013/cs2511/T3am/build/lib/Catch2-devel/src/CMakeFiles/Catch2.dir
+/home/csugrads/amach013/cs2511/T3am/build/lib/Catch2-devel/src/CMakeFiles/Catch2WithMain.dir
+/home/csugrads/amach013/cs2511/T3am/build/lib/Catch2-devel/src/CMakeFiles/edit_cache.dir
+/home/csugrads/amach013/cs2511/T3am/build/lib/Catch2-devel/src/CMakeFiles/rebuild_cache.dir
