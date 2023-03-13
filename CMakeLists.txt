@@ -27,7 +27,7 @@ endif()
 
 set(JSON_BuildTests OFF CACHE INTERNAL "")
 
-add_subdirectory(json)
+add_subdirectory(jsonlib/jsonReader)
 
 ADD_EXECUTABLE (jsontest 
     JsonTest.cpp 
