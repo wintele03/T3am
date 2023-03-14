@@ -27,13 +27,15 @@ endif()
 
 set(JSON_BuildTests OFF CACHE INTERNAL "")
 
-add_subdirectory(json)
+# add_subdirectory( json )
 
-ADD_EXECUTABLE (jsontest 
-    JsonTest.cpp 
-)
+# ADD_EXECUTABLE (jsontest
+#    JsonTest.cpp
+#)
 
-target_link_libraries(jsontest PRIVATE nlohmann_json::nlohmann_json)
+#target_link_libraries(jsontest PRIVATE nlohmann_json::nlohmann_json)
+
+
 
 add_subdirectory( lib/Catch2-devel)
 ADD_EXECUTABLE(test
@@ -44,14 +46,11 @@ ADD_EXECUTABLE(test
   CSVRead.h CSVRead.cpp
   test.cpp
 )
-<<<<<<< HEAD
 ADD_EXECUTABLE(heapTest
 BinHeap.h
 heapTest.cpp
 )
-=======
 
->>>>>>> CE_iBranch
 target_link_libraries(test PRIVATE Catch2::Catch2WithMain)
 target_link_libraries(heapTest PRIVATE Catch2::Catch2WithMain)
 ADD_EXECUTABLE (run
