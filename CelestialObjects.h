@@ -16,7 +16,7 @@ public:
     void setMass(float flt) { m_mass = flt; }
     
     float getMag() { return m_magnatude; }
-    void setMag(float flt) { m_mag = flt; }
+    void setMag(float flt) { m_magnatude = flt; }
     
     float getRightAscension() { return m_rightAscension; }
     void setRightAscension(float flt) { m_rightAscension = flt; }

@@ -1,7 +1,8 @@
 #pragma once
 #include <string>
+#include "CelestialObjects.h"
 
-class Star : private CelestialObject {
+class Star : public CelestialObject {
 public:
     Star();
   //Star();

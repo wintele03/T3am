@@ -2,7 +2,6 @@
 #include "CelestialObjects.h"
 
 Galaxy::Galaxy()
-   :
 {}
 
 //Galaxy::Galaxy()
