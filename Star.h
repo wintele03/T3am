@@ -1,15 +1,11 @@
 #pragma once
 #include <string>
 
-class Star {
+class Star : private CelestialObject {
 public:
     Star();
-    Star(const std::string &name, float mass, float radius);
-    
-    std::string getName() { return m_name; }
-    void setName(std::string str) { m_name = str; }
+  //Star();
+
 private:
-    std::string m_name;
-    float m_mass;
-    float m_radius;
+    
 };
