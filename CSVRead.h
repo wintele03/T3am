@@ -1,4 +1,5 @@
 #pragma once
+#include "fileInput.h"
 
 #include <iostream>
 #include <fstream>
@@ -6,7 +7,7 @@
 #include <vector>
 #include <sstream>
 
-class CSVRead {
+class CSVRead : public fileInput {
   public:
 
 	CSVRead() = default;

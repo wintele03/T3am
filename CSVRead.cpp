@@ -3,7 +3,6 @@
 bool CSVRead::readCSV() {
 
   bool returnVar = false;
-  std::vector<std::vector<std::string>> starData;
   std::ifstream file("../hygdata_v3.csv");
   std::string line;
 
@@ -15,19 +14,11 @@ bool CSVRead::readCSV() {
     while (std::getline(print, info, ',')) {
       row.push_back(info);
     }
-    starData.push_back(row);
+    CSV_starData.push_back(row);
   }
 
-/* Print out data in csv file
-  for (auto row : starData) {
-    for (auto info : row) {
-    std::cout << info << ",";
-    }
-  std::cout << std::endl;
-  }
-*/
-
-  if (!starData.empty()) { returnVar = true; }
+  if (!CSV_starData.empty()) { returnVar = true; }
   return returnVar;
 
 }
+

@@ -44,6 +44,7 @@ ADD_EXECUTABLE(test
   StarCatalog.h
   StarCatalog.cpp
   CSVRead.h CSVRead.cpp
+  fileInput.h
   test.cpp
 )
 ADD_EXECUTABLE(heapTest
