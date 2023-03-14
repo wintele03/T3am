@@ -26,7 +26,7 @@ int main()
     {
         auto& element = skyData[i];
         std::cout << element << std::endl;
-        std::cout << element["type"] << std::endl;
+        std::cout << "type is: " << element["type"] << std::endl;
     }
     
 
