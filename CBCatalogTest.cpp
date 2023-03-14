@@ -37,4 +37,19 @@ body5 = catalog.remove();
 REQUIRE(body5.getMag() == (float)6.753);
 body5 = catalog.remove();
 REQUIRE(body5.getMag() == (float)8.753);
+
+}
+
+TEST_CASE("number of items"){
+CBCatalog catalog;
+CelestialBody body1("Sun", "Star", 5.753, 4.57, -24.26);
+catalog.insert(body1);
+REQUIRE(catalog.getSize() == 1);
+CelestialBody body2("star1", "Star", -5.753, 7.57, -8.63), body3("star2", "Star", 8.753, 235.57, 64.63), body4("star3", "Star", 6.753, -43.57, -2.63); 
+catalog.insert(body2);
+REQUIRE(catalog.getSize() == 2);
+catalog.insert(body3);
+REQUIRE(catalog.getSize() == 3);
+catalog.insert(body4);
+REQUIRE(catalog.getSize() == 4);
 }

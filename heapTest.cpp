@@ -61,3 +61,4 @@ TEST_CASE("size increase"){
     REQUIRE( Size == 256);
 
 }
+

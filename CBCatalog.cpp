@@ -16,10 +16,14 @@ void CBCatalog::insert(CelestialBody body){
 CelestialBody CBCatalog::remove(){
     return minHeap.remove();
 }
-/*
+
 void CBCatalog::addFile(std::string fileType, std::string filePath){
     input->addFile(fileType, filePath, minHeap);
 }
-    void CBCatalog::makeFile(int firstNum){
-        output->makeFile(firstNum, minHeap);
-    }*/
+void CBCatalog::makeFile(int firstNum){
+    output->makeFile(firstNum, minHeap);
+}
+
+int CBCatalog::getSize(){
+    return minHeap.getUsedSize() - 1;
+}

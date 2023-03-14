@@ -19,7 +19,7 @@ private:
     BinHeap<CelestialBody, minMag> minHeap;
     //std::unique_ptr<fileInput> input;
     //std::unique_ptr<fileOutput> output;
-
+    int size;
     
 public:
     CBCatalog();
@@ -27,8 +27,9 @@ public:
     void insert(CelestialBody body);
     CelestialBody remove();
     int lastInsert;
-    //void addFile(std::string fileType, std::string filePath);
-    //void makeFile(int firstNum);
+    void addFile(std::string fileType, std::string filePath);
+    void makeFile(int firstNum);
+    int getSize();
     
 };
 

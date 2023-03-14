@@ -19,6 +19,7 @@ int lastInsert;
     void insert(T item);
     T remove();
     int getSize();
+    int getUsedSize();
 };
 template <typename T, typename Comparator>
 BinHeap<T, Comparator>::BinHeap()
@@ -87,4 +88,9 @@ void BinHeap<T, Comparator>::sinkDown(int Idx){
 template <typename T, typename Comparator>
 int BinHeap<T,Comparator>::getSize(){
     return heap.size();
+}
+
+template <typename T, typename Comparator>
+int BinHeap<T,Comparator>::getUsedSize(){
+    return nextIdx;
 }
