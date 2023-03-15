@@ -4,7 +4,7 @@
 class CelestialObject {
 public:
     CelestialObject();
-    CelestialObject(const std::string &name, std::string type, float mass, float magnatude, float rightAscension, float declination);
+    CelestialObject(const std::string &name, std::string type, float mass, float magnitude, float rightAscension, float declination);
     
     std::string getName() { return m_name; }
     void setName(std::string str) { m_name = str; }
@@ -15,8 +15,8 @@ public:
     float getMass() { return m_mass; }
     void setMass(float flt) { m_mass = flt; }
     
-    float getMag() { return m_magnatude; }
-    void setMag(float flt) { m_magnatude = flt; }
+    float getMag() const { return m_magnitude; }
+    void setMag(float flt) { m_magnitude = flt; }
     
     float getRightAscension() { return m_rightAscension; }
     void setRightAscension(float flt) { m_rightAscension = flt; }
@@ -28,7 +28,7 @@ private:
     std::string m_name;
     std::string m_type;
     float m_mass;
-    float m_magnatude;
+    float m_magnitude;
     float m_rightAscension;
     float m_declination;
 };

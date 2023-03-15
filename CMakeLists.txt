@@ -80,7 +80,7 @@ ADD_EXECUTABLE (run
 ADD_EXECUTABLE(CatalogTest
 BinHeap.h
 CBCatalog.cpp
-CelestialBody.cpp
+CelestialObjects.cpp
 CBCatalogTest.cpp
 )
 target_link_libraries(CatalogTest PRIVATE Catch2::Catch2WithMain)
