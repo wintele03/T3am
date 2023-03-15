@@ -27,13 +27,13 @@ endif()
 
 set(JSON_BuildTests OFF CACHE INTERNAL "")
 
-# add_subdirectory( json )
+ add_subdirectory( json )
 
-# ADD_EXECUTABLE (jsontest
-#    JsonTest.cpp
-#)
+ ADD_EXECUTABLE (jsontest
+    JsonTest.cpp
+)
 
-#target_link_libraries(jsontest PRIVATE nlohmann_json::nlohmann_json)
+target_link_libraries(jsontest PRIVATE nlohmann_json::nlohmann_json)
 
 
 
