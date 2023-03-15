@@ -41,7 +41,17 @@ add_subdirectory( lib/Catch2-devel)
 ADD_EXECUTABLE(test
   Star.cpp
   Star.h
+
   StarCatalog.h
+
+  CelestialObjects.cpp
+  CelestialObjects.h
+  Nebula.cpp
+  Nebula.h
+  Galaxy.cpp
+  Galaxy.h
+  StarCatalog.h 
+
   StarCatalog.cpp
   CSVRead.h CSVRead.cpp
   fileInput.h
@@ -52,8 +62,18 @@ BinHeap.h
 heapTest.cpp
 )
 
+
 target_link_libraries(test PRIVATE Catch2::Catch2WithMain)
 target_link_libraries(heapTest PRIVATE Catch2::Catch2WithMain)
+
+ADD_EXECUTABLE(CelestialObjects_test
+  CelestialObjects_test.cpp
+  CelestialObjects.cpp
+  CelestialObjects.h
+  )
+target_link_libraries(CelestialObjects_test PRIVATE Catch2::Catch2WithMain)
+
+
 ADD_EXECUTABLE (run
   main.cpp
 )
