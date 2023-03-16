@@ -27,3 +27,22 @@ void CBCatalog::makeFile(int firstNum){
 int CBCatalog::getSize(){
     return minHeap.getUsedSize() - 1;
 }
+
+std::string CBCatalog::getName(int Idx){
+return minHeap[Idx].getName();
+}
+    std::string CBCatalog::getType(int Idx){
+return minHeap[Idx].getType();
+    }
+    float CBCatalog::getRA(int Idx){
+return minHeap[Idx].getRightAscension();
+    }
+    float CBCatalog::getDec(int Idx){
+return minHeap[Idx].getDeclination();
+    }
+    float CBCatalog::getMag(int Idx){
+return minHeap[Idx].getMag();
+    }
+    float CBCatalog::getMass(int Idx){
+return minHeap[Idx].getMass();
+    }

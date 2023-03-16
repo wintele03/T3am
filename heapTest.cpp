@@ -4,6 +4,7 @@
 TEST_CASE("Insert / remove"){
     BinHeap<int,std::less<>> heap;
     heap.insert(3);
+    REQUIRE(heap[1] == 3);
     auto num = heap.remove();
     REQUIRE(num == 3);
 }
@@ -61,4 +62,3 @@ TEST_CASE("size increase"){
     REQUIRE( Size == 256);
 
 }
-

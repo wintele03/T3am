@@ -20,6 +20,7 @@ int lastInsert;
     T remove();
     int getSize();
     int getUsedSize();
+    T operator[](int i);
 };
 template <typename T, typename Comparator>
 BinHeap<T, Comparator>::BinHeap()
@@ -93,4 +94,8 @@ int BinHeap<T,Comparator>::getSize(){
 template <typename T, typename Comparator>
 int BinHeap<T,Comparator>::getUsedSize(){
     return nextIdx;
+}
+template <typename T, typename Comparator>
+T BinHeap<T,Comparator>::operator[](int i){
+    return heap[i];
 }

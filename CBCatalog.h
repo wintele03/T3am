@@ -30,6 +30,13 @@ public:
     void addFile(std::string fileType, std::string filePath);
     void makeFile(int firstNum);
     int getSize();
+    std::string getName(int Idx);
+    std::string getType(int Idx);
+    float getRA(int Idx);
+    float getDec(int Idx);
+    float getMag(int Idx);
+    float getMass(int Idx);
+
     
 };
 
