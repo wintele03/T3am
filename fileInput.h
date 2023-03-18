@@ -11,5 +11,6 @@ class fileInput {
   protected:
 
   std::vector<std::vector<std::string>> CSV_starData;
+  std::string filename;
 
 };
