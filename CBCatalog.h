@@ -28,15 +28,15 @@ public:
     CelestialObject remove();
     int lastInsert;
     void addFile(std::string fileType, std::string filePath);
-    void makeFile(int firstNum);
+    void makeFile(int brightestNum);
     int getSize();
+    void changeMag(int Idx, float nMag);
     std::string getName(int Idx);
     std::string getType(int Idx);
     float getRA(int Idx);
     float getDec(int Idx);
     float getMag(int Idx);
     float getMass(int Idx);
-
-    
+    void rmIdx(int Idx);
 };
 

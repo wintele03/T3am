@@ -46,3 +46,9 @@ return minHeap[Idx].getMag();
     float CBCatalog::getMass(int Idx){
 return minHeap[Idx].getMass();
     }
+void CBCatalog::changeMag(int Idx, float nMag){
+    auto newObject = minHeap[Idx];
+    newObject.setMag(nMag);
+    minHeap.rmIdx(Idx);
+    minHeap.insert(newObject);
+}
