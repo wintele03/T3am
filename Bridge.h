@@ -1,3 +1,4 @@
+#pragma once
 #include "CelestialObject_DataSource.h"
 #include "CBCatalog.h"
 #include<string>
