@@ -75,11 +75,29 @@ TEST_CASE("true"){
 
 TEST_CASE( "Reading in a .csv file test" ) {
 CSVRead csv;
-std::string filename = "../hygdata_v3.csv";
-csv.readCSV(filename);
 
+std::string filename = "../hygdata_v3.csv";
+csv.isCSV(filename);
 
 REQUIRE( csv.readCSV(filename) == true );
 
 
 }
+
+
+TEST_CASE( "csv file checker" ) {
+CSVRead csv;
+
+std::string filename = "../hygdata_v3.csv";
+csv.isCSV(filename);
+
+REQUIRE( csv.isCSV(filename) == true );
+
+std::string filename2 = "../test.json.";
+csv.isCSV(filename2);
+
+REQUIRE( csv.isCSV(filename2) == false );
+
+}
+
+
