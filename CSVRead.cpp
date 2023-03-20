@@ -12,9 +12,8 @@ bool CSVRead::isCSV(const std::string& filename) {
   return false;
 }
 
-bool CSVRead::readCSV(const std::string& filename) {
+std::vector<std::vector<std::string>> CSVRead::readCSV(const std::string& filename) {
 
-  bool returnVar = false;
   std::ifstream file(filename);
   std::string line;
 
@@ -29,8 +28,7 @@ bool CSVRead::readCSV(const std::string& filename) {
     CSV_starData.push_back(row);
   }
 
-  if (!CSV_starData.empty()) { returnVar = true; }
-  return returnVar;
+  return CSV_starData;
 
 }
 

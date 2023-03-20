@@ -79,7 +79,7 @@ CSVRead csv;
 std::string filename = "../hygdata_v3.csv";
 csv.isCSV(filename);
 
-REQUIRE( csv.readCSV(filename) == true );
+REQUIRE( csv.readCSV(filename) != std::vector<std::vector<std::string>>() );
 
 
 }
