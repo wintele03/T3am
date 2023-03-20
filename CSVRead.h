@@ -14,6 +14,7 @@ class CSVRead : public fileInput {
 	~CSVRead() = default;
 
 	bool readCSV(const std::string& filename);
+        bool isCSV(const std::string& filename);
 
   private:
 
