@@ -1,9 +1,9 @@
 #include "CSVRead.h"
 
-bool CSVRead::readCSV() {
+bool CSVRead::readCSV(const std::string& filename) {
 
   bool returnVar = false;
-  std::ifstream file("../hygdata_v3.csv");
+  std::ifstream file(filename);
   std::string line;
 
   while (std::getline(file, line)) {
