@@ -1,6 +1,6 @@
 #include <catch2/catch_test_macros.hpp>
 #include "StarCatalog.h"
-#include "CSVRead.h"
+#include "fileInput.h"
 
 TEST_CASE( "Default constructor and vector default size test" )
 {
