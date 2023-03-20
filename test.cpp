@@ -1,6 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include "StarCatalog.h"
 #include "CSVRead.h"
+#include "fileInput.h"
 
 TEST_CASE( "Default constructor and vector default size test" )
 {
@@ -71,11 +72,11 @@ TEST_CASE( "Testing the star search function" )
 
 TEST_CASE( "Reading in a .csv file test" ) {
 CSVRead csv;
+std::string filename = "../hygdata_v3.csv";
+csv.readCSV(filename);
 
-csv.readCSV();
 
-
-REQUIRE( csv.readCSV() == true );
+REQUIRE( csv.readCSV(filename) == true );
 
 
 }
