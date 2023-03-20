@@ -7,6 +7,7 @@ using json = nlohmann::json;
 
 class jsonParser {
 public:
+
     jsonParser(const std::string& filename) {
         // Read the JSON file into a json object
         std::ifstream input(filename);
@@ -22,6 +23,17 @@ public:
         }
     }
 
+    bool isJson(const std::string& filename)
+        {   
+            auto const pos = filename.find_last_of('.');
+            const auto name = filename.substr(pos + 1);
+            if (name == "json") {
+                return true;
+            }
+            else {
+                return false;
+            } 
+        }
     void printElements() {
         // Print the vector of vectors to confirm it contains the correct elements
         for (auto& rowData : elements) {
