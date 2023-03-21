@@ -3,13 +3,14 @@
 
 int main()
 {
-  jsonParser parser("../apple.json");
-  if (parser.isJson("../apple.json"))
+  jsonParser j;
+  if (j.isJson("../apple.json"))
   {
     std::cout << "file is json" << std::endl;
   }
+  j.readJson("../apple.json");
     //jsonParser parser("../deep-sky-objects.json");
-    parser.printElements();
+    j.printElements();
 
     return 0;
 
