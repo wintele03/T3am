@@ -1,4 +1,5 @@
 #include "fileInput.h"
+//#include"fileOutput.h"
 #include "CBCatalog.h"
 #include "CelestialObjects.h"
 #include "CelestialObjectFactory.h"
@@ -39,7 +40,6 @@ void CBCatalog::addFile(std::string fileName){
     {
         catalog.insert(add[i]);
     }
-    
     
 }
 /*
