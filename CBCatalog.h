@@ -27,7 +27,7 @@ public:
     void insert(CelestialObject body);
     CelestialObject remove();
     int lastInsert;
-    void addFile(std::string fileName);
+    void addFile(const std::string& fileName);
     //void makeFile(int firstNum);
     int getSize();
     std::string getName(int Idx);

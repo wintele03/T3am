@@ -19,7 +19,8 @@ CelestialObject CBCatalog::remove(){
     return minHeap.remove();
 }
 
-void CBCatalog::addFile(std::string fileName){
+
+void CBCatalog::addFile(const std::string& fileName){
     CBCatalog catalog;
     std::vector<std::vector<std::string>> data;
     std::vector<CelestialObject> add;
@@ -29,7 +30,7 @@ void CBCatalog::addFile(std::string fileName){
     }
     else if (input-> isJson(fileName))
     {
-       data = input-> jsonParser(fileName);
+       data = input-> readJson(fileName);
 
     }
     else{
@@ -40,8 +41,8 @@ void CBCatalog::addFile(std::string fileName){
     {
         catalog.insert(add[i]);
     }
-    
 }
+    
 /*
 void CBCatalog::makeFile(int firstNum){
     output->makeFile(firstNum, minHeap);

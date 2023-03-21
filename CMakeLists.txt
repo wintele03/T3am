@@ -82,5 +82,8 @@ BinHeap.h
 CBCatalog.cpp
 CelestialObjects.cpp
 CBCatalogTest.cpp
+fileInput.h
+CSVRead.h CSVRead.cpp
+jsonParser.h
 )
 target_link_libraries(CatalogTest PRIVATE Catch2::Catch2WithMain)

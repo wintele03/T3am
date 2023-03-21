@@ -13,7 +13,7 @@ class fileInput {
   bool isCSV(const std::string& filename);
 
   // declaration of .json functions (implemented in jsonParser.h)
-  std::vector<std::vector<std::string>> readJSON(const std::string& filename);
+  std::vector<std::vector<std::string>> readJson(const std::string& filename);
   bool isJson(const std::string& filename);
 
   protected:
