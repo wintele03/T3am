@@ -1,3 +1,4 @@
+#include "fileInput.h"
 #include "CBCatalog.h"
 #include "BinHeap.h"
 #include "CelestialObjects.h"

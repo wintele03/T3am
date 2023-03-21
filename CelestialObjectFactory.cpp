@@ -4,7 +4,7 @@
 #include "CelestialObjects.h"
 #include "CelestialObjectFactory.h"
 
-auto CelestialObjectFactory::convert(std::vector<std::vector<std::string>> elements){
+std::vector<CelestialObject> CelestialObjectFactory::convert(std::vector<std::vector<std::string>> elements){
     std::vector<CelestialObject> add;
     std::string name, type, sMass, sMag, sRA, sDec;
     float mass, mag, RA, dec;

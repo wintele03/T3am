@@ -1,4 +1,4 @@
-
+#include "fileInput.h"
 #include "CBCatalog.h"
 #include "CelestialObjects.h"
 #include "CelestialObjectFactory.h"
@@ -19,22 +19,23 @@ CelestialObject CBCatalog::remove(){
 }
 
 void CBCatalog::addFile(std::string fileName){
+    CBCatalog catalog;
     std::vector<std::vector<std::string>> data;
     std::vector<CelestialObject> add;
     CelestialObjectFactory COFactory;
     if(input->isCSV(fileName)){
-        data = input->csvRead(fileName);
+        data = input->readCSV(fileName);
     }
     else if (input-> isJson(fileName))
     {
-       data = input-> jsonRead(fileName);
+       data = input-> jsonParser(fileName);
 
     }
     else{
         return;
     }
     add = COFactory.convert(data);
-    for (int i = 0; i < add.size(); i++)
+    for (std::vector<CelestialObject>::size_type i(0); i < add.size(); i++)
     {
         catalog.insert(add[i]);
     }

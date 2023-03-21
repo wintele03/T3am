@@ -10,5 +10,5 @@ private:
 public:
     CelestialObjectFactory(/* args */) = default;
     ~CelestialObjectFactory() = default;
-    auto convert(std::vector<std::vector<std::string>> elements);
+    std::vector<CelestialObject> convert(std::vector<std::vector<std::string>> elements);
 };
