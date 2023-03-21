@@ -42,11 +42,22 @@ void CBCatalog::addFile(const std::string fileName){
     
     
 }
-/*
-void CBCatalog::makeFile(int firstNum){
-    output->makeFile(firstNum, minHeap);
+
+void CBCatalog::makeFile(int firstNum, std::string fileName){
+    std::vector<CelestialObject> data;
+    for (int i = 0; i < firstNum; i++)
+    {
+        data.push_back(catalog.remove());
+    }
+    
+    output->makeFile(fileName, data);
+    for (int i = 0; i < data.size(); i++)
+    {
+        catalog.insert(data[i]);
+    }
+    
 }
-*/
+
 int CBCatalog::getSize(){
     return minHeap.getUsedSize() - 1;
 }
