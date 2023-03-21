@@ -9,7 +9,10 @@ using json = nlohmann::json;
 class jsonParser : public fileInput {
 public:
 
-    jsonParser(const std::string& filename) {
+    jsonParser() = default;
+    ~jsonParser() = default;
+
+    std::vector<std::vector<std::string>> readJson(const std::string& filename) {
         // Read the JSON file into a json object
         std::ifstream input(filename);
         input >> j;
@@ -22,6 +25,7 @@ public:
             }
             elements.push_back(rowData);
         }
+        return elements;
     }
 
     bool isJson(const std::string& filename)
