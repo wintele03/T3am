@@ -1,6 +1,9 @@
 #include <catch2/catch_test_macros.hpp>
 #include "StarCatalog.h"
 #include "jsonParser.h"
+#include "CSVRead.h"
+#include "fileInput.h"
+
 
 TEST_CASE( "Default constructor and vector default size test" )
 {
@@ -76,3 +79,36 @@ TEST_CASE( "Testing json functions" )
     bool TF = j.isJson("../apple.json");
     REQUIRE(TF);
 }
+
+TEST_CASE("true"){
+    REQUIRE( true == true);
+}
+
+TEST_CASE( "Reading in a .csv file test" ) {
+CSVRead csv;
+
+std::string filename = "../hygdata_v3.csv";
+csv.isCSV(filename);
+
+REQUIRE( csv.readCSV(filename) != std::vector<std::vector<std::string>>() );
+
+
+}
+
+
+TEST_CASE( "csv file checker" ) {
+CSVRead csv;
+
+std::string filename = "../hygdata_v3.csv";
+csv.isCSV(filename);
+
+REQUIRE( csv.isCSV(filename) == true );
+
+std::string filename2 = "../test.json.";
+csv.isCSV(filename2);
+
+REQUIRE( csv.isCSV(filename2) == false );
+
+}
+
+

@@ -52,3 +52,4 @@ public:
 private:
     json j;
 };
+
