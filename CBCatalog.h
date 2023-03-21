@@ -2,7 +2,7 @@
 #include "CelestialObjects.h"
 #include "BinHeap.h"
 //#include "fileOutput.h"
-//#include "fileInput.h"
+#include "fileInput.h"
 #include <memory>
 #include <string>
 
