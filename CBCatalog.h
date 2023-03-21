@@ -1,7 +1,7 @@
 #pragma once
 #include "CelestialObjects.h"
 #include "BinHeap.h"
-//#include "fileOutput.h"
+#include "fileOutput.h"
 //#include "fileInput.h"
 #include <memory>
 #include <string>
@@ -27,7 +27,7 @@ public:
     void insert(CelestialObject body);
     CelestialObject remove();
     int lastInsert;
-    void addFile(std::string fileName);
+    void addFile( const std::string fileName);
     //void makeFile(int firstNum);
     int getSize();
     void changeMag(int Idx, float nMag);

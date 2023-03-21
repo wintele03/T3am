@@ -1,6 +1,7 @@
 
 #include "CBCatalog.h"
 #include "CelestialObjects.h"
+#include "fileInput.h"
 #include "CelestialObjectFactory.h"
 #include "BinHeap.h"
 
@@ -18,7 +19,7 @@ CelestialObject CBCatalog::remove(){
     return minHeap.remove();
 }
 
-void CBCatalog::addFile(std::string fileName){
+void CBCatalog::addFile(const std::string fileName){
     std::vector<std::vector<std::string>> data;
     std::vector<CelestialObject> add;
     CelestialObjectFactory COFactory;

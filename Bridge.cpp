@@ -24,5 +24,7 @@ virtual Bridge::float retrieveMagnitude( int objectIndex ) const override{
 virtual Bridge::void changeMagnitude( int objectIndex, float newMagnitude ) override{
     catalog.changeMag(objectIndex, newMagnitude);
 }
-virtual Bridge::void loadData( const std::string &filename ) override{}
+virtual Bridge::void loadData( const std::string &filename ) override{
+    catalog.addFile(filename);
+}
 virtual Bridge::void outputBrightObjects( const std::string &filename, int numberOfObjects ) override{}
