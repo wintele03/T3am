@@ -13,7 +13,7 @@ class CSVRead : public fileInput {
 	CSVRead() = default;
 	~CSVRead() = default;
 
-	bool readCSV();
+	bool readCSV(const std::string& filename);
 
   private:
 
