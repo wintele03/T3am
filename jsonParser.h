@@ -1,11 +1,12 @@
 #include <iostream>
 #include <fstream>
 #include <vector>
+#include "fileInput.h"
 #include <nlohmann/json.hpp>
 
 using json = nlohmann::json;
 
-class jsonParser {
+class jsonParser : public fileInput {
 public:
 
     jsonParser(const std::string& filename) {
@@ -46,5 +47,5 @@ public:
 
 private:
     json j;
-    std::vector<std::vector<std::string>> elements;
 };
+
