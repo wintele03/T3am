@@ -49,6 +49,10 @@ public:
         }
     }
 
+    void clearElements() {
+        elements.clear();
+    }
+
 private:
     json j;
 };

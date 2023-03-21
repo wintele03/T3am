@@ -1,5 +1,6 @@
 #include <iostream>
 #include "jsonParser.h"
+#include "outputJson.h"
 
 int main()
 {
@@ -12,7 +13,10 @@ int main()
     //jsonParser parser("../deep-sky-objects.json");
     j.printElements();
 
-    return 0;
+    j.clearElements(); //clear data so that its not duplicated
+
+    outputJson output("../outputData.json", j.readJson("../apple.json"));
+    output.writeFile(); //writes file to "outputData.json"
 
     std::cout << "testing works!\n";
 
