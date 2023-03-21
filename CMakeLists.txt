@@ -35,6 +35,7 @@ ADD_EXECUTABLE (jsontest
 
 target_link_libraries(jsontest PRIVATE nlohmann_json::nlohmann_json)
 
+
 add_subdirectory( lib/Catch2-devel)
 ADD_EXECUTABLE(test
   Star.cpp 
@@ -42,8 +43,9 @@ ADD_EXECUTABLE(test
   StarCatalog.h 
   StarCatalog.cpp
   test.cpp
+  jsonParser.h
 )
-
+target_link_libraries(test PRIVATE nlohmann_json::nlohmann_json)
 target_link_libraries(test PRIVATE Catch2::Catch2WithMain)
 
 ADD_EXECUTABLE (run
