@@ -57,7 +57,7 @@ ADD_EXECUTABLE(test1
   jsonParser.h
 )
 
-target_link_libraries(test PRIVATE nlohmann_json::nlohmann_json)
+target_link_libraries(test1 PRIVATE nlohmann_json::nlohmann_json)
 
 ADD_EXECUTABLE(heapTest
 BinHeap.h
