@@ -36,7 +36,6 @@ set(JSON_BuildTests OFF CACHE INTERNAL "")
 target_link_libraries(jsontest PRIVATE nlohmann_json::nlohmann_json)
 
 
-
 add_subdirectory( lib/Catch2-devel)
 ADD_EXECUTABLE(test
   Star.cpp
@@ -56,11 +55,16 @@ ADD_EXECUTABLE(test
   CSVRead.h CSVRead.cpp
   fileInput.h
   test.cpp
+  jsonParser.h
 )
+
+target_link_libraries(test PRIVATE nlohmann_json::nlohmann_json)
+
 ADD_EXECUTABLE(heapTest
 BinHeap.h
 heapTest.cpp
 )
+
 
 
 target_link_libraries(test PRIVATE Catch2::Catch2WithMain)
@@ -82,5 +86,10 @@ BinHeap.h
 CBCatalog.cpp
 CelestialObjects.cpp
 CBCatalogTest.cpp
+fileInput.h
+CSVRead.h CSVRead.cpp
+jsonParser.h
+CelestialObjectFactory.cpp
 )
 target_link_libraries(CatalogTest PRIVATE Catch2::Catch2WithMain)
+target_link_libraries(CatalogTest PRIVATE nlohmann_json::nlohmann_json)

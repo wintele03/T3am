@@ -1,7 +1,9 @@
 #include <catch2/catch_test_macros.hpp>
 #include "StarCatalog.h"
+#include "jsonParser.h"
 #include "CSVRead.h"
 #include "fileInput.h"
+
 
 TEST_CASE( "Default constructor and vector default size test" )
 {
@@ -28,6 +30,7 @@ TEST_CASE( "Testing multiple catalogs" )
     REQUIRE(Name2 == "Two");
 
 }
+
 TEST_CASE( "Testing the star add function" )
 {
     StarCatalog Sc;
@@ -69,6 +72,14 @@ TEST_CASE( "Testing the star search function" )
 
     REQUIRE(TF);
 }
+
+TEST_CASE( "Testing json functions" )
+{
+    jsonParser j;
+    bool TF = j.isJson("../apple.json");
+    REQUIRE(TF);
+}
+
 TEST_CASE("true"){
     REQUIRE( true == true);
 }

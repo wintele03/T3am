@@ -8,7 +8,7 @@ std::vector<CelestialObject> CelestialObjectFactory::convert(std::vector<std::ve
     std::vector<CelestialObject> add;
     std::string name, type, sMass, sMag, sRA, sDec;
     float mass, mag, RA, dec;
-    for (int i = 0; i < elements.size(); i++)
+    for (auto i = 0u; i < elements.size(); i++)
     {
         name = elements[i][1];
         type = elements[i][2];
