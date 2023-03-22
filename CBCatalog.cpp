@@ -1,14 +1,13 @@
 #include "fileInput.h"
 //#include"fileOutput.h"
+#include "jsonParser.h"
+#include "CSVRead.h"
+#include <memory>
 #include "CBCatalog.h"
 #include "CelestialObjects.h"
 #include "CelestialObjectFactory.h"
 #include "BinHeap.h"
 
-CBCatalog::CBCatalog(){
-input = std::make_unique<fileInput>();
-//output = std::makeUnique<fileOutput>();
-}
 
 void CBCatalog::insert(CelestialObject body){
     minHeap.insert(body);
@@ -21,25 +20,23 @@ CelestialObject CBCatalog::remove(){
 
 
 void CBCatalog::addFile(const std::string& fileName){
-    CBCatalog catalog;
     std::vector<std::vector<std::string>> data;
     std::vector<CelestialObject> add;
-    CelestialObjectFactory COFactory;
-    if(input->isCSV(fileName)){
-        data = input->readCSV(fileName);
+    if(CSV.isCSV(fileName)){
+        data = CSV.readCSV(fileName);
     }
-    else if (input-> isJson(fileName))
+    else if (JSON.isJson(fileName))
     {
-       data = input-> readJson(fileName);
+       data = JSON.readJson(fileName);
 
     }
     else{
         return;
     }
-    add = COFactory.convert(data);
+    add = CFactory.convert(data);
     for (std::vector<CelestialObject>::size_type i(0); i < add.size(); i++)
     {
-        catalog.insert(add[i]);
+        minHeap.insert(add[i]);
     }
 }
     

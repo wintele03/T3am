@@ -3,6 +3,9 @@
 #include "BinHeap.h"
 //#include "fileOutput.h"
 #include "fileInput.h"
+#include "jsonParser.h"
+#include "CSVRead.h"
+#include "CelestialObjectFactory.h"
 #include <memory>
 #include <string>
 
@@ -17,12 +20,14 @@ class CBCatalog
 {
 private:
     BinHeap<CelestialObject, minMag> minHeap;
-    std::unique_ptr<fileInput> input;
+    jsonParser JSON;
+    CSVRead CSV;
+    CelestialObjectFactory CFactory;
     //std::unique_ptr<fileOutput> output;
     int size;
     
 public:
-    CBCatalog();
+    CBCatalog() = default;
     ~CBCatalog() = default;
     void insert(CelestialObject body);
     CelestialObject remove();
