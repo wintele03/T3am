@@ -10,12 +10,12 @@ std::vector<CelestialObject> CelestialObjectFactory::convert(std::vector<std::ve
     float mass, mag, RA, dec;
     for (auto i = 0u; i < elements.size(); i++)
     {
-        name = elements[i][1];
-        type = elements[i][2];
-        sMass = elements[i][3];
-        sMag = elements[i][4];
-        sRA = elements[i][5];
-        sDec = elements[i][6];
+        name = elements[i][0];
+        type = elements[i][1];
+        sMass = elements[i][2];
+        sMag = elements[i][3];
+        sRA = elements[i][4];
+        sDec = elements[i][5];
         mass = std::stof(sMass); 
         mag = std::stof(sMag);
         RA = std::stof(sRA);

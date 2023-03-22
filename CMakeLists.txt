@@ -77,6 +77,14 @@ ADD_EXECUTABLE(CelestialObjects_test
   )
 target_link_libraries(CelestialObjects_test PRIVATE Catch2::Catch2WithMain)
 
+ADD_EXECUTABLE(COFactoryTest
+  COFactoryTest.cpp
+  CelestialObjects.cpp
+  CelestialObjects.h
+  CelestialObjectFactory.cpp
+  )
+target_link_libraries(COFactoryTest PRIVATE Catch2::Catch2WithMain)
+
 
 ADD_EXECUTABLE (run
   main.cpp
