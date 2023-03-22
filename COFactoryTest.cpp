@@ -26,7 +26,3 @@ TEST_CASE("convert strings to Celestial Object"){
 }
 
 
-for (size_t i = 0; i < csv_data.size(), i++)
-{
-    newvec[0] = csv_data[namepos]
-}
