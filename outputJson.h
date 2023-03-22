@@ -12,10 +12,9 @@ public:
     outputJson() = default;
     ~outputJson() = default;
 
-    outputJson(const std::string& filename, const std::vector<std::vector<std::string>>& data) :
-        m_filename(filename), m_data(data) {}
-
-    void writeFile() const {
+    void writeFile(const std::string filename,const std::vector<std::vector<std::string>> data) {
+        m_filename = filename;
+        m_data = data;
         // create a JSON object
         json output;
 

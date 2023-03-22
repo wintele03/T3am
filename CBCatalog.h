@@ -1,7 +1,7 @@
 #pragma once
 #include "CelestialObjects.h"
 #include "BinHeap.h"
-//#include "fileOutput.h"
+#include "outputJson.h"
 #include "fileInput.h"
 #include "jsonParser.h"
 #include "CSVRead.h"
@@ -23,6 +23,7 @@ private:
     jsonParser JSON;
     CSVRead CSV;
     CelestialObjectFactory CFactory;
+    outputJson jOut;
     //std::unique_ptr<fileOutput> output;
     int size;
     
@@ -32,8 +33,8 @@ public:
     void insert(CelestialObject body);
     CelestialObject remove();
     int lastInsert;
-    void addFile( const std::string fileName);
-    void makeFile(int firstNum, std::string fileName);
+    void addFile( const std::string &fileName);
+    void makeFile(const std::string &fileName, const int &firstNum);
     int getSize();
     void changeMag(int Idx, float nMag);
     std::string getName(int Idx);

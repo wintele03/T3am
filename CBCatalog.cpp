@@ -19,12 +19,8 @@ CelestialObject CBCatalog::remove(){
     return minHeap.remove();
 }
 
-<<<<<<< HEAD
-void CBCatalog::addFile(std::string fileName){
-=======
 
 void CBCatalog::addFile(const std::string& fileName){
->>>>>>> master
     std::vector<std::vector<std::string>> data;
     std::vector<CelestialObject> add;
     if(CSV.isCSV(fileName)){
@@ -45,21 +41,22 @@ void CBCatalog::addFile(const std::string& fileName){
     }
 }
     
-/*
-void CBCatalog::makeFile(int firstNum, std::string fileName){
+
+void CBCatalog::makeFile(const std::string &fileName,const int &firstNum){
     std::vector<CelestialObject> data;
+    std::vector<std::vector<std::string>> add;
     for (int i = 0; i < firstNum; i++)
     {
         data.push_back(minHeap.remove());
     }
-    
-    output->makeFile(fileName, data);
-    for (int i = 0; i < data.size(); i++)
+    add = CFactory.convertBack(data);
+    jOut.writeFile(fileName, add);
+    for (auto i = 0u; i < data.size(); i++)
     {
         minHeap.insert(data[i]);
     }
     
-}*/
+}
 
 int CBCatalog::getSize(){
     return minHeap.getUsedSize() - 1;

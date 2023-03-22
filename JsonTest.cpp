@@ -15,8 +15,8 @@ int main()
 
     j.clearElements(); //clear data so that its not duplicated
 
-    outputJson output("../outputData.json", j.readJson("../apple.json"));
-    output.writeFile(); //writes file to "outputData.json"
+    outputJson output;
+    output.writeFile("../outputData.json", j.readJson("../apple.json")); //writes file to "outputData.json"
 
     std::cout << "testing works!\n";
 
