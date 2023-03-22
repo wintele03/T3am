@@ -1,17 +1,22 @@
 #include <iostream>
 #include "jsonParser.h"
+#include "outputJson.h"
 
 int main()
 {
-  jsonParser parser("../apple.json");
-  if (parser.isJson("../apple.json"))
+  jsonParser j;
+  if (j.isJson("../apple.json"))
   {
     std::cout << "file is json" << std::endl;
   }
+  j.readJson("../apple.json");
     //jsonParser parser("../deep-sky-objects.json");
-    parser.printElements();
+    j.printElements();
 
-    return 0;
+    j.clearElements(); //clear data so that its not duplicated
+
+    outputJson output;
+    output.writeFile("../outputData.json", j.readJson("../apple.json")); //writes file to "outputData.json"
 
     std::cout << "testing works!\n";
 

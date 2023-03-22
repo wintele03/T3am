@@ -1,8 +1,11 @@
 #pragma once
 #include "CelestialObjects.h"
 #include "BinHeap.h"
-//#include "fileOutput.h"
+#include "outputJson.h"
 #include "fileInput.h"
+#include "jsonParser.h"
+#include "CSVRead.h"
+#include "CelestialObjectFactory.h"
 #include <memory>
 #include <string>
 
@@ -17,26 +20,29 @@ class CBCatalog
 {
 private:
     BinHeap<CelestialObject, minMag> minHeap;
-    std::unique_ptr<fileInput> input;
+    jsonParser JSON;
+    CSVRead CSV;
+    CelestialObjectFactory CFactory;
+    outputJson jOut;
     //std::unique_ptr<fileOutput> output;
     int size;
     
 public:
-    CBCatalog();
+    CBCatalog() = default;
     ~CBCatalog() = default;
     void insert(CelestialObject body);
     CelestialObject remove();
     int lastInsert;
-    void addFile(std::string fileName);
-    //void makeFile(int firstNum);
+    void addFile( const std::string &fileName);
+    void makeFile(const std::string &fileName, const int &firstNum);
     int getSize();
+    void changeMag(int Idx, float nMag);
     std::string getName(int Idx);
     std::string getType(int Idx);
     float getRA(int Idx);
     float getDec(int Idx);
     float getMag(int Idx);
     float getMass(int Idx);
-
-    
+    void rmIdx(int Idx);
 };
 

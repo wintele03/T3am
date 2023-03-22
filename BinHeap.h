@@ -21,6 +21,7 @@ int lastInsert;
     int getSize();
     int getUsedSize();
     T operator[](int i);
+    void rmIdx(int Idx);
 };
 template <typename T, typename Comparator>
 BinHeap<T, Comparator>::BinHeap()
@@ -40,15 +41,16 @@ void BinHeap<T, Comparator>::insert(T item){
 template <typename T, typename Comparator>
 T BinHeap<T, Comparator>::remove(){
     T value = heap[rootIdx];
-    nextIdx--;
-    heap[rootIdx] = heap[nextIdx];
-    heap[nextIdx] = T();
+    
+    heap[rootIdx] = heap[nextIdx -1];
+    heap[nextIdx - 1] = T();
     sinkDown(rootIdx);
+    nextIdx--;
     return value;
 }
 template <typename T, typename Comparator>
 int BinHeap<T, Comparator>::floatUp(int Idx){
-if (Idx == 1){
+if (Idx <= 1){
     return Idx;
 }
     int parentIdx = floor(Idx / 2);
@@ -64,7 +66,9 @@ template <typename T, typename Comparator>
 void BinHeap<T, Comparator>::sinkDown(int Idx){
     int lChild = Idx * 2;
     int rChild = Idx * 2 + 1;
-    if (rChild >= nextIdx){
+
+    
+    if (rChild >= nextIdx -1){
         
     }
     else if (cmpFunc(heap[rChild], heap[lChild]))
@@ -74,7 +78,11 @@ void BinHeap<T, Comparator>::sinkDown(int Idx){
             sinkDown(rChild);
         }
     }
-    if ((lChild < nextIdx) && cmpFunc(heap[lChild], heap[Idx]))
+        if (lChild >= nextIdx - 1)
+    {
+        /* code */
+    }
+    else if (cmpFunc(heap[lChild], heap[Idx]))
     {
         std::swap(heap[Idx], heap[lChild]);
         sinkDown(lChild);
@@ -98,4 +106,23 @@ int BinHeap<T,Comparator>::getUsedSize(){
 template <typename T, typename Comparator>
 T BinHeap<T,Comparator>::operator[](int i){
     return heap[i];
+}
+
+template <typename T, typename Comparator>
+void BinHeap<T,Comparator>::rmIdx(int Idx){
+    if (nextIdx <= 1)
+    {
+        return;
+        /* code */
+    }
+    
+    else if (nextIdx == 2)
+    {
+        heap[1] = T();
+    }
+    else{
+    heap[Idx] = heap[nextIdx - 1];
+    sinkDown(Idx);
+    }
+    -- nextIdx;
 }
