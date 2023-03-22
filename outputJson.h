@@ -12,15 +12,12 @@ public:
     outputJson() = default;
     ~outputJson() = default;
 
-    outputJson(const std::string& filename, const std::vector<std::vector<std::string>>& data) :
-        m_filename(filename), m_data(data) {}
-
-    void writeFile() const {
+    void writeFile(const std::string& filename, const std::vector<std::vector<std::string>>& data) {
         // create a JSON object
         json output;
 
         // loop through each vector of strings and add it to the JSON object
-        for (const auto& row : m_data) {
+        for (const auto& row : data) {
             json rowJson;
             for (const auto& cell : row) {
                 rowJson.push_back(cell);
@@ -29,13 +26,13 @@ public:
         }
 
         // write the JSON object to the output file
-        std::ofstream outputFile(m_filename);
+        std::ofstream outputFile(filename);
         if (outputFile.is_open()) {
             outputFile << output.dump(4); // print clearly
             outputFile.close();
-            std::cout << "JSON data written to " << m_filename << std::endl;
+            std::cout << "JSON data written to " << filename << std::endl;
         } else {
-            std::cerr << "Unable to open file " << m_filename << " for writing." << std::endl;
+            std::cerr << "Unable to open file " << filename << " for writing." << std::endl;
         }
     }
 
