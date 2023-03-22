@@ -64,3 +64,30 @@ REQUIRE(catalog.getSize() == 3);
 catalog.insert(body4);
 REQUIRE(catalog.getSize() == 4);
 }
+TEST_CASE("change Mag float up"){
+CBCatalog catalog;
+CelestialObject body1("Sun", "Star", 8.433 ,5.753, 4.57, -24.63), body2("star1", "Star", 74.443 , -5.753, 7.57, -8.63), body3("star2", "Star", 8.433 , 8.753, 235.57, 64.63), body4("star3", "Star", 8.433 , 6.753, -43.57, -2.63); 
+catalog.insert(body1);
+catalog.insert(body2);
+catalog.insert(body3);
+catalog.insert(body4);
+catalog.changeMag(4, -34.76f);
+REQUIRE(catalog.getMag(1) == (float)-34.76);
+}
+TEST_CASE("changeMag"){
+CBCatalog catalog;
+CelestialObject body1("Sun", "Star", 8.433 , 5.753, 4.57, -24.26);
+catalog.changeMag(1, 5.242f);
+
+REQUIRE(catalog.getMag(1) == (float)5.242);
+}
+TEST_CASE("change Mag sink Down"){
+CBCatalog catalog;
+CelestialObject body1("Sun", "Star", 8.433 ,5.753, 4.57, -24.63), body2("star1", "Star", 74.443 , -5.753, 7.57, -8.63), body3("star2", "Star", 8.433 , 8.753, 235.57, 64.63), body4("star3", "Star", 8.433 , 6.753, -43.57, -2.63); 
+catalog.insert(body1);
+catalog.insert(body2);
+catalog.insert(body3);
+catalog.insert(body4);
+catalog.changeMag(1, 94.76f);
+REQUIRE(catalog.getMag(1) == (float)5.753);
+}

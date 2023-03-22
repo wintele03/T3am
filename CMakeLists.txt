@@ -37,11 +37,9 @@ target_link_libraries(jsontest PRIVATE nlohmann_json::nlohmann_json)
 
 
 add_subdirectory( lib/Catch2-devel)
-ADD_EXECUTABLE(test
+ADD_EXECUTABLE(test1
   Star.cpp
   Star.h
-
-  StarCatalog.h
 
   CelestialObjects.cpp
   CelestialObjects.h
@@ -52,13 +50,14 @@ ADD_EXECUTABLE(test
   StarCatalog.h 
 
   StarCatalog.cpp
-  CSVRead.h CSVRead.cpp
+  CSVRead.h
+  CSVRead.cpp
   fileInput.h
   test.cpp
   jsonParser.h
 )
 
-target_link_libraries(test PRIVATE nlohmann_json::nlohmann_json)
+target_link_libraries(test1 PRIVATE nlohmann_json::nlohmann_json)
 
 ADD_EXECUTABLE(heapTest
 BinHeap.h
@@ -67,7 +66,8 @@ heapTest.cpp
 
 
 
-target_link_libraries(test PRIVATE Catch2::Catch2WithMain)
+target_link_libraries(test1 PRIVATE Catch2::Catch2WithMain)
+
 target_link_libraries(heapTest PRIVATE Catch2::Catch2WithMain)
 
 ADD_EXECUTABLE(CelestialObjects_test
@@ -76,6 +76,14 @@ ADD_EXECUTABLE(CelestialObjects_test
   CelestialObjects.h
   )
 target_link_libraries(CelestialObjects_test PRIVATE Catch2::Catch2WithMain)
+
+ADD_EXECUTABLE(COFactoryTest
+  COFactoryTest.cpp
+  CelestialObjects.cpp
+  CelestialObjects.h
+  CelestialObjectFactory.cpp
+  )
+target_link_libraries(COFactoryTest PRIVATE Catch2::Catch2WithMain)
 
 
 ADD_EXECUTABLE (run
@@ -89,6 +97,18 @@ CBCatalogTest.cpp
 fileInput.h
 CSVRead.h CSVRead.cpp
 jsonParser.h
+CelestialObjectFactory.cpp
 )
 target_link_libraries(CatalogTest PRIVATE Catch2::Catch2WithMain)
+
+
+include(CTest)
+include(Catch)
+CATCH_DISCOVER_TESTS(test1)
+CATCH_DISCOVER_TESTS(jsontest)
+CATCH_DISCOVER_TESTS(heapTest)
+CATCH_DISCOVER_TESTS(CelestialObjects_test)
+CATCH_DISCOVER_TESTS(CatalogTest)
+
 target_link_libraries(CatalogTest PRIVATE nlohmann_json::nlohmann_json)
+
