@@ -3,10 +3,11 @@
 #include <vector>
 #include <string>
 #include <nlohmann/json.hpp>
+#include "fileOutput.h"
 
 using json = nlohmann::json;
 
-class outputJson {
+class outputJson : public fileOutput {
 public:
 
     outputJson() = default;
