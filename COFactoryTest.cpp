@@ -18,4 +18,15 @@ TEST_CASE("convert strings to Celestial Object"){
     add.push_back(strings);
     objects = factory.convert(add);
     REQUIRE(objects[0].getName() == "Sun");
+    REQUIRE(objects[0].getType() == "Star");
+    REQUIRE(objects[0].getMass() == 534.35f);
+    REQUIRE(objects[0].getMag() == -26.45f);
+    REQUIRE(objects[0].getRightAscension() == 34.5f);
+    REQUIRE(objects[0].getDeclination() == 534.52f);
+}
+
+
+for (size_t i = 0; i < csv_data.size(), i++)
+{
+    newvec[0] = csv_data[namepos]
 }
