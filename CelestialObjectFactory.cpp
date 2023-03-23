@@ -4,7 +4,7 @@
 #include "CelestialObjects.h"
 #include "CelestialObjectFactory.h"
 
-std::vector<CelestialObject> CelestialObjectFactory::convert(std::vector<std::vector<std::string>> elements){
+std::vector<CelestialObject> CelestialObjectFactory::convert(const std::vector<std::vector<std::string>>& elements){
     std::vector<CelestialObject> add;
     std::string name, type, sMag, sRA, sDec;
     float mag, RA, dec;
@@ -23,21 +23,22 @@ std::vector<CelestialObject> CelestialObjectFactory::convert(std::vector<std::ve
  return add;   
 }
 
-std::vector<std::vector<std::string>> CelestialObjectFactory::convertBack(std::vector<CelestialObject> elements){
+std::vector<std::vector<std::string>> CelestialObjectFactory::convertBack(const std::vector<CelestialObject>& elements){
     std::vector<std::vector<std::string>> add;
-    std::string name, type, mag, RA, dec;
     for (auto i = 0u; i < elements.size(); i++)
     {
-        name = elements[i].getName();
-        type = elements[i].getType();
-        mag = std::to_string(elements[i].getMag());
-        RA = std::to_string(elements[i].getRightAscension());
-        dec = std::to_string(elements[i].getDeclination());
-        add[i].push_back(name);
-        add[i].push_back(type);
-        add[i].push_back(mag);
-        add[i].push_back(RA);
-        add[i].push_back(dec);
+        std::vector<std::string> objects;
+        std::string name = elements[i].getName();
+        std::string type = elements[i].getType();
+        std::string mag = std::to_string(elements[i].getMag());
+        std::string RA = std::to_string(elements[i].getRightAscension());
+        std::string dec = std::to_string(elements[i].getDeclination());
+        objects.push_back(name);
+        objects.push_back(type);
+        objects.push_back(mag);
+        objects.push_back(RA);
+        objects.push_back(dec);
+        add.push_back(objects);
     }
  return add;   
 }

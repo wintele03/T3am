@@ -2,6 +2,8 @@
 #include "CBCatalog.h"
 #include "BinHeap.h"
 #include "CelestialObjects.h"
+#include "outputJson.h"
+#include "fileOutput.h"
 #include <catch2/catch_test_macros.hpp>
 
 TEST_CASE("add/remove"){
@@ -91,10 +93,22 @@ catalog.changeMag(1, 94.76f);
 REQUIRE(catalog.getMag(1) == (float)5.753);
 }
 
+
 TEST_CASE("add file .csv"){
     CBCatalog catalog;
     catalog.addFile("../hygdata_v3.csv");
     REQUIRE(catalog.getName(1) == "Sol");
+    REQUIRE(catalog.getType(1) == "Star");
+    REQUIRE(catalog.getMag(1) == -26.7f);
+    REQUIRE(catalog.getRA(1) == 0.0f);
+    REQUIRE(catalog.getDec(1) == 0.0f);
+}
+
+TEST_CASE("makeFile test"){
+    CBCatalog catalog;
+    catalog.addFile("../hygdata_v3.csv");
+    catalog.makeFile("../outputData.json", 5);
+    REQUIRE(true);
 }
 /*
 TEST_CASE("add file .json"){

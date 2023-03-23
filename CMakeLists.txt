@@ -95,6 +95,8 @@ CBCatalog.cpp
 CelestialObjects.cpp
 CBCatalogTest.cpp
 fileInput.h
+fileOutput.h
+outputJson.h
 CSVRead.h CSVRead.cpp
 jsonParser.h
 CelestialObjectFactory.cpp

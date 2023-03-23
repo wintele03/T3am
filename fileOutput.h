@@ -11,7 +11,7 @@ class fileOutput {
 
 
   // declaration of .json function (implemented in outputJson.h)
-  void writeFile(const std::string filename,const std::vector<std::vector<std::string>> data);
+  void writeFile(const std::string& filename,const std::vector<std::vector<std::string>>& data);
 
   protected:
 

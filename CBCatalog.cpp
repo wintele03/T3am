@@ -1,5 +1,6 @@
 #include "fileInput.h"
-//#include"fileOutput.h"
+#include "fileOutput.h"
+#include "outputJson.h"
 #include "jsonParser.h"
 #include "CSVRead.h"
 #include <memory>
@@ -43,7 +44,7 @@ void CBCatalog::addFile(const std::string& fileName){
     }
 }
     
-/*
+
 void CBCatalog::makeFile(const std::string &fileName,const int &firstNum){
     std::vector<CelestialObject> data;
     std::vector<std::vector<std::string>> add;
@@ -60,12 +61,6 @@ void CBCatalog::makeFile(const std::string &fileName,const int &firstNum){
     
 }
 
-*/
-/*
-void CBCatalog::makeFile(int firstNum){
-    output->makeFile(firstNum, minHeap);
-}
-*/
 
 
 
