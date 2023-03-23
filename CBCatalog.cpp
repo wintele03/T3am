@@ -24,7 +24,8 @@ void CBCatalog::addFile(const std::string& fileName){
     std::vector<std::vector<std::string>> data;
     std::vector<CelestialObject> add;
     if(CSV.isCSV(fileName)){
-        data = CSV.readCSV(fileName);
+        CSV.readCSV(fileName);
+        data = CSV.getData();
     }
     else if (JSON.isJson(fileName))
     {
@@ -76,9 +77,6 @@ return minHeap[Idx].getDeclination();
     }
     float CBCatalog::getMag(int Idx){
 return minHeap[Idx].getMag();
-    }
-    float CBCatalog::getMass(int Idx){
-return minHeap[Idx].getMass();
     }
 void CBCatalog::changeMag(int Idx, float nMag){
     auto newObject = minHeap[Idx];
