@@ -90,3 +90,16 @@ catalog.insert(body4);
 catalog.changeMag(1, 94.76f);
 REQUIRE(catalog.getMag(1) == (float)5.753);
 }
+
+TEST_CASE("add file .csv"){
+    CBCatalog catalog;
+    catalog.addFile("../hygdata_v3.csv");
+    REQUIRE(catalog.getName(1) == "Sol");
+}
+/*
+TEST_CASE("add file .json"){
+    CBCatalog catalog;
+    catalog.addFile("../deep-sky-objects.json");
+    REQUIRE(catalog.getName(1) == "Sol");
+}
+*/

@@ -11,9 +11,6 @@ public:
 
     std::string getType() { return m_type; }
     void setType(std::string str) { m_type = str; }
-
-    //float getMass() { return m_mass; }
-    //void setMass(float flt) { m_mass = flt; }
     
     float getMag() const { return m_magnitude; }
     void setMag(float flt) { m_magnitude = flt; }

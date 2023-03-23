@@ -19,11 +19,6 @@ CelestialObject CBCatalog::remove(){
     return minHeap.remove();
 }
 
-/*
-void CBCatalog::addFile(std::string fileName){
-    CBCatalog catalog;
-
-
 
 void CBCatalog::addFile(const std::string& fileName){
 
@@ -48,7 +43,7 @@ void CBCatalog::addFile(const std::string& fileName){
     }
 }
     
-
+/*
 void CBCatalog::makeFile(const std::string &fileName,const int &firstNum){
     std::vector<CelestialObject> data;
     std::vector<std::vector<std::string>> add;
