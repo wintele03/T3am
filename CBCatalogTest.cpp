@@ -102,12 +102,13 @@ TEST_CASE("add file .csv"){
     REQUIRE(catalog.getMag(1) == -26.7f);
     REQUIRE(catalog.getRA(1) == 0.0f);
     REQUIRE(catalog.getDec(1) == 0.0f);
+    REQUIRE(catalog.getSize() == 119614);
 }
 
 TEST_CASE("makeFile test"){
     CBCatalog catalog;
     catalog.addFile("../hygdata_v3.csv");
-    catalog.makeFile("../outputData.json", 5);
+    catalog.makeFile("../outputData.json", 25);
     REQUIRE(true);
 }
 /*
