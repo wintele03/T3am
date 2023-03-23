@@ -2,6 +2,7 @@
 #include <iostream>
 #include <fstream>
 #include <vector>
+#include <string>
 #include "fileInput.h"
 #include <nlohmann/json.hpp>
 
@@ -18,11 +19,12 @@ public:
         std::ifstream input(filename);
         input >> j;
 
-        // Iterate over the JSON array and extract its elements
+        // Iterate over the JSON and extract its elements
         for (auto& element : j) {
             std::vector<std::string> rowData;
             for (auto& dataPoint : element) {
-                rowData.push_back(dataPoint);
+                const auto s = dataPoint.dump();
+                rowData.push_back(s);
             }
             elements.push_back(rowData);
         }

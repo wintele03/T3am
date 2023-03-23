@@ -1,6 +1,6 @@
 [
     {
-        "fruit": "Apple",
+        "fruit": 5,
         "size": "Large",
         "color": "Red"
     },
@@ -10,7 +10,7 @@
     "color": "Yellow"
 },
 {
-    "fruit": "Orange",
+    "fruit": 1.002,
     "size": "Mid",
     "color": "Orange"
 }
