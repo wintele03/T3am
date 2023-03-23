@@ -42,7 +42,6 @@ public:
     float getRA(int Idx);
     float getDec(int Idx);
     float getMag(int Idx);
-    float getMass(int Idx);
     void rmIdx(int Idx);
 };
 

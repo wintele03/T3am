@@ -1,6 +1,8 @@
 #include <catch2/catch_test_macros.hpp>
 #include "StarCatalog.h"
 #include "jsonParser.h"
+#include <string>
+#include <vector>
 #include "CSVRead.h"
 #include "fileInput.h"
 
@@ -84,17 +86,6 @@ TEST_CASE("true"){
     REQUIRE( true == true);
 }
 
-TEST_CASE( "Reading in a .csv file test" ) {
-CSVRead csv;
-
-std::string filename = "../hygdata_v3.csv";
-csv.isCSV(filename);
-
-REQUIRE( csv.readCSV(filename) != std::vector<std::vector<std::string>>() );
-
-
-}
-
 
 TEST_CASE( "csv file checker" ) {
 CSVRead csv;
@@ -110,5 +101,21 @@ csv.isCSV(filename2);
 REQUIRE( csv.isCSV(filename2) == false );
 
 }
+
+TEST_CASE( "Reading in a .csv file test / filtering data" ) {
+CSVRead csv;
+std::string filename = "../hygdata_v3.csv";
+csv.readCSV(filename);
+std::string  check = "x";
+std::vector<std::vector<std::string>> CSVdata = csv.getData();
+
+
+REQUIRE(CSVdata[0][0] == "Sol");
+REQUIRE(CSVdata[0][1] == "Star");
+REQUIRE(CSVdata[0][2] == "-26.7");
+REQUIRE(CSVdata[0][3] == "0");
+REQUIRE(CSVdata[0][4] == "0");
+}
+
 
 

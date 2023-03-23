@@ -6,25 +6,24 @@
 
 TEST_CASE("add/remove"){
 CBCatalog catalog;
-CelestialObject body1("Sun", "Star", 8.433 , 5.753, 4.57, -24.26);
+CelestialObject body1("Sun", "Star", 5.753, 4.57, -24.26);
 catalog.insert(body1);
 auto body2 = catalog.remove();
 REQUIRE(body2.getMag() == (float)5.753);
 }
 TEST_CASE("get attributes by idx"){
 CBCatalog catalog;
-CelestialObject body1("Sun", "Star", 8.433 , 5.753, 4.57, -24.26);
+CelestialObject body1("Sun", "Star", 5.753, 4.57, -24.26);
 catalog.insert(body1);
 REQUIRE(catalog.getMag(1) == 5.753f);
 REQUIRE(catalog.getName(1) == "Sun");
 REQUIRE(catalog.getType(1) == "Star");
-REQUIRE(catalog.getMass(1) == 8.433f);
 REQUIRE(catalog.getRA(1) == 4.57f);
 REQUIRE(catalog.getDec(1) == -24.26f);
 }
 TEST_CASE("ordered insert"){
 CBCatalog catalog;
-CelestialObject body1("Sun", "Star", 8.433 ,5.753, 4.57, -24.63), body2("star1", "Star", 74.443 , -5.753, 7.57, -8.63), body3("star2", "Star", 8.433 , 8.753, 235.57, 64.63), body4("star3", "Star", 8.433 , 6.753, -43.57, -2.63); 
+CelestialObject body1("Sun", "Star", 5.753, 4.57, -24.63), body2("star1", "Star", -5.753, 7.57, -8.63), body3("star2", "Star", 8.753, 235.57, 64.63), body4("star3", "Star", 6.753, -43.57, -2.63); 
 catalog.insert(body1);
 REQUIRE(catalog.lastInsert == 1);
 catalog.insert(body2);
@@ -36,7 +35,7 @@ REQUIRE(catalog.lastInsert == 4);
 }
 TEST_CASE("ordered removal"){
 CBCatalog catalog;
-CelestialObject body1("Sun", "Star", 8.433 ,5.753, 4.57, -24.63), body2("star1", "Star", 74.443 , -5.753, 7.57, -8.63), body3("star2", "Star", 8.433 , 8.753, 235.57, 64.63), body4("star3", "Star", 8.433 , 6.753, -43.57, -2.63); 
+CelestialObject body1("Sun", "Star", 5.753, 4.57, -24.63), body2("star1", "Star", -5.753, 7.57, -8.63), body3("star2", "Star", 8.753, 235.57, 64.63), body4("star3", "Star", 6.753, -43.57, -2.63); 
 catalog.insert(body1);
 catalog.insert(body2);
 catalog.insert(body3);
@@ -54,7 +53,7 @@ REQUIRE(body5.getMag() == (float)8.753);
 
 TEST_CASE("number of items"){
 CBCatalog catalog;
-CelestialObject body1("Sun", "Star", 8.433 ,5.753, 4.57, -24.63), body2("star1", "Star", 74.443 , -5.753, 7.57, -8.63), body3("star2", "Star", 8.433 , 8.753, 235.57, 64.63), body4("star3", "Star", 8.433 , 6.753, -43.57, -2.63); 
+CelestialObject body1("Sun", "Star", 5.753, 4.57, -24.63), body2("star1", "Star", -5.753, 7.57, -8.63), body3("star2", "Star", 8.753, 235.57, 64.63), body4("star3", "Star", 6.753, -43.57, -2.63); 
 catalog.insert(body1);
 REQUIRE(catalog.getSize() == 1);
 catalog.insert(body2);
@@ -66,7 +65,7 @@ REQUIRE(catalog.getSize() == 4);
 }
 TEST_CASE("change Mag float up"){
 CBCatalog catalog;
-CelestialObject body1("Sun", "Star", 8.433 ,5.753, 4.57, -24.63), body2("star1", "Star", 74.443 , -5.753, 7.57, -8.63), body3("star2", "Star", 8.433 , 8.753, 235.57, 64.63), body4("star3", "Star", 8.433 , 6.753, -43.57, -2.63); 
+CelestialObject body1("Sun", "Star", 5.753, 4.57, -24.63), body2("star1", "Star", -5.753, 7.57, -8.63), body3("star2", "Star", 8.753, 235.57, 64.63), body4("star3", "Star", 6.753, -43.57, -2.63); 
 catalog.insert(body1);
 catalog.insert(body2);
 catalog.insert(body3);
@@ -76,14 +75,14 @@ REQUIRE(catalog.getMag(1) == (float)-34.76);
 }
 TEST_CASE("changeMag"){
 CBCatalog catalog;
-CelestialObject body1("Sun", "Star", 8.433 , 5.753, 4.57, -24.26);
+CelestialObject body1("Sun", "Star", 5.753, 4.57, -24.26);
 catalog.changeMag(1, 5.242f);
 
 REQUIRE(catalog.getMag(1) == (float)5.242);
 }
 TEST_CASE("change Mag sink Down"){
 CBCatalog catalog;
-CelestialObject body1("Sun", "Star", 8.433 ,5.753, 4.57, -24.63), body2("star1", "Star", 74.443 , -5.753, 7.57, -8.63), body3("star2", "Star", 8.433 , 8.753, 235.57, 64.63), body4("star3", "Star", 8.433 , 6.753, -43.57, -2.63); 
+CelestialObject body1("Sun", "Star", 5.753, 4.57, -24.63), body2("star1", "Star", -5.753, 7.57, -8.63), body3("star2", "Star", 8.753, 235.57, 64.63), body4("star3", "Star", 6.753, -43.57, -2.63);
 catalog.insert(body1);
 catalog.insert(body2);
 catalog.insert(body3);

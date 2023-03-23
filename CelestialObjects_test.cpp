@@ -11,8 +11,6 @@ TEST_CASE( "constructor test" ) {
   std::string CoType = Co.getType();
   REQUIRE(CoType == "Unknown");
 
-  float CoMass = Co.getMass();
-  REQUIRE(CoMass == 0.0);
 
   float CoMag = Co.getMag();
   REQUIRE(CoMag == 0.0);
