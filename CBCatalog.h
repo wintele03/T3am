@@ -2,6 +2,7 @@
 #include "CelestialObjects.h"
 #include "BinHeap.h"
 #include "outputJson.h"
+#include "fileOutput.h"
 #include "fileInput.h"
 #include "jsonParser.h"
 #include "CSVRead.h"
@@ -24,7 +25,6 @@ private:
     CSVRead CSV;
     CelestialObjectFactory CFactory;
     outputJson jOut;
-    //std::unique_ptr<fileOutput> output;
     int size;
     
 public:
