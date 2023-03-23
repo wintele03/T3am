@@ -95,6 +95,7 @@ TEST_CASE("add file .csv"){
     CBCatalog catalog;
     catalog.addFile("../hygdata_v3.csv");
     REQUIRE(catalog.getName(1) == "Sol");
+    REQUIRE(catalog.getSize() == 119614);
 }
 /*
 TEST_CASE("add file .json"){

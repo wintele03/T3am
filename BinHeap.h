@@ -101,7 +101,7 @@ int BinHeap<T,Comparator>::getSize(){
 
 template <typename T, typename Comparator>
 int BinHeap<T,Comparator>::getUsedSize(){
-    return nextIdx;
+    return nextIdx -1;
 }
 template <typename T, typename Comparator>
 T BinHeap<T,Comparator>::operator[](int i){

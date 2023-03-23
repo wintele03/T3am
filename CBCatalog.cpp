@@ -70,7 +70,7 @@ void CBCatalog::makeFile(int firstNum){
 
 
 int CBCatalog::getSize(){
-    return minHeap.getUsedSize() - 1;
+    return minHeap.getUsedSize();
 }
 
 std::string CBCatalog::getName(int Idx){
