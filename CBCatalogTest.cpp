@@ -95,6 +95,10 @@ TEST_CASE("add file .csv"){
     CBCatalog catalog;
     catalog.addFile("../hygdata_v3.csv");
     REQUIRE(catalog.getName(1) == "Sol");
+    REQUIRE(catalog.getType(1) == "Star");
+    REQUIRE(catalog.getMag(1) == -26.7f);
+    REQUIRE(catalog.getRA(1) == 0.0f);
+    REQUIRE(catalog.getDec(1) == 0.0f);
     REQUIRE(catalog.getSize() == 119614);
 }
 /*
