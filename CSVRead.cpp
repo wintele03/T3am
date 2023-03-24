@@ -39,11 +39,11 @@ void CSVRead::filterData(){
   for (auto i = 1u; i < CSV_starData.size(); i++)
   {
 
-    object.push_back(CSV_starData[(int)i][6]);
+    object.push_back(CSV_starData[i][6]);
     object.push_back("Star");
-    object.push_back(CSV_starData[(int)i][13]);
-    object.push_back(CSV_starData[(int)i][7]);
-    object.push_back(CSV_starData[(int)i][8]);
+    object.push_back(CSV_starData[i][13]);
+    object.push_back(CSV_starData[i][7]);
+    object.push_back(CSV_starData[i][8]);
     filtered.push_back(object);
     object.clear();
   }
