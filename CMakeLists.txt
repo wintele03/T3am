@@ -108,7 +108,6 @@ target_link_libraries(CatalogTest PRIVATE input)
 target_link_libraries(CatalogTest PRIVATE Catch2::Catch2WithMain)
 target_link_libraries(CatalogTest PRIVATE nlohmann_json::nlohmann_json)
 
-
 include(CTest)
 include(Catch)
 CATCH_DISCOVER_TESTS(test1)
