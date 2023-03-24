@@ -34,29 +34,36 @@ set(JSON_BuildTests OFF CACHE INTERNAL "")
 )
 
 target_link_libraries(jsontest PRIVATE nlohmann_json::nlohmann_json)
-
-
-add_subdirectory( lib/Catch2-devel)
-ADD_EXECUTABLE(test1
-  Star.cpp
-  Star.h
-
-  CelestialObjects.cpp
-  CelestialObjects.h
-  Nebula.cpp
-  Nebula.h
-  Galaxy.cpp
-  Galaxy.h
-  StarCatalog.h 
-
-  StarCatalog.cpp
-  CSVRead.h
-  CSVRead.cpp
-  fileInput.h
-  test.cpp
-  jsonParser.h
+add_library(Celestial_Objects
+Star.cpp
+Star.h
+Nebula.cpp
+Nebula.h
+Galaxy.h
+Galaxy.cpp
+CelestialObjects.cpp
+CelestialObjects.h
 )
 
+add_library(Factory
+CelestialObjectFactory.cpp
+CelestialObjectFactory.h
+)
+add_library(input
+CSVRead.h
+CSVRead.cpp
+fileInput.h
+jsonParser.h
+)
+include_directories(${CMAKE_SOURCE_DIR})
+add_subdirectory( lib/Catch2-devel)
+ADD_EXECUTABLE(test1
+  StarCatalog.h 
+  StarCatalog.cpp
+  test.cpp
+)
+target_link_libraries(test1 PRIVATE Celestial_Objects)
+target_link_libraries(test1 PRIVATE input)
 target_link_libraries(test1 PRIVATE nlohmann_json::nlohmann_json)
 
 ADD_EXECUTABLE(heapTest
@@ -72,17 +79,15 @@ target_link_libraries(heapTest PRIVATE Catch2::Catch2WithMain)
 
 ADD_EXECUTABLE(CelestialObjects_test
   CelestialObjects_test.cpp
-  CelestialObjects.cpp
-  CelestialObjects.h
   )
+target_link_libraries(CelestialObjects_test PRIVATE Celestial_Objects)
 target_link_libraries(CelestialObjects_test PRIVATE Catch2::Catch2WithMain)
 
 ADD_EXECUTABLE(COFactoryTest
   COFactoryTest.cpp
-  CelestialObjects.cpp
-  CelestialObjects.h
-  CelestialObjectFactory.cpp
   )
+target_link_libraries(COFactoryTest PRIVATE Factory)
+target_link_libraries(COFactoryTest PRIVATE Celestial_Objects)
 target_link_libraries(COFactoryTest PRIVATE Catch2::Catch2WithMain)
 
 
@@ -90,18 +95,18 @@ ADD_EXECUTABLE (run
   main.cpp
 )
 ADD_EXECUTABLE(CatalogTest
-BinHeap.h
-CBCatalog.cpp
-CelestialObjects.cpp
 CBCatalogTest.cpp
-fileInput.h
+CBCatalog.cpp
+CBCatalog.h
+BinHeap.h
 fileOutput.h
 outputJson.h
-CSVRead.h CSVRead.cpp
-jsonParser.h
-CelestialObjectFactory.cpp
 )
+target_link_libraries(CatalogTest PRIVATE Factory)
+target_link_libraries(CatalogTest PRIVATE Celestial_Objects)
+target_link_libraries(CatalogTest PRIVATE input)
 target_link_libraries(CatalogTest PRIVATE Catch2::Catch2WithMain)
+target_link_libraries(CatalogTest PRIVATE nlohmann_json::nlohmann_json)
 
 
 include(CTest)
@@ -111,5 +116,4 @@ CATCH_DISCOVER_TESTS(heapTest)
 CATCH_DISCOVER_TESTS(CelestialObjects_test)
 CATCH_DISCOVER_TESTS(CatalogTest)
 
-target_link_libraries(CatalogTest PRIVATE nlohmann_json::nlohmann_json)
 
