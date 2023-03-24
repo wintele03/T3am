@@ -7,6 +7,7 @@
 #include "jsonParser.h"
 #include "CSVRead.h"
 #include "CelestialObjectFactory.h"
+#include <vector>
 #include <memory>
 #include <string>
 

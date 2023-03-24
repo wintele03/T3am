@@ -15,9 +15,38 @@ std::vector<CelestialObject> CelestialObjectFactory::convert(const std::vector<s
         sMag = elements[i][2];
         sRA = elements[i][3];
         sDec = elements[i][4]; 
-        mag = std::stof(sMag);
-        RA = std::stof(sRA);
-        dec = std::stof(sDec);
+        if (sMag == "null")
+        {
+            mag = 999.0f;
+        }
+        else if (sMag.find_first_of('.') != std::string::npos)
+        {
+            mag = std::stof(sMag);
+        }
+        else{
+            mag = std::stod(sMag);
+        }
+        if (sRA == "null")
+        {
+            RA = 999.0f;
+        }
+        else if (sRA.find_first_of('.') != std::string::npos)
+        {
+            RA = std::stof(sRA);
+        }
+        else{
+            RA = std::stod(sRA);
+        }
+        if (sDec == "null")
+        {
+            dec = 999.0f;
+        }
+        if (sDec.find_first_of('.') != std::string::npos){
+            dec = std::stof(sDec);
+        }
+        else{
+            dec = std::stod(sDec);
+        }
         add.push_back(CelestialObject(name, type, mag, RA, dec));
     }
  return add;   

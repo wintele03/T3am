@@ -4,6 +4,8 @@
 #include "jsonParser.h"
 #include "CSVRead.h"
 #include <memory>
+#include <string>
+#include <vector>
 #include "CBCatalog.h"
 #include "CelestialObjects.h"
 #include "fileInput.h"
@@ -31,8 +33,9 @@ void CBCatalog::addFile(const std::string& fileName){
     }
     else if (JSON.isJson(fileName))
     {
-       data = JSON.readJson(fileName);
-
+        JSON.readJson(fileName);
+        data = JSON.filterJsonData();
+        //JSON.getData();
     }
     else{
         return;

@@ -109,12 +109,28 @@ TEST_CASE("makeFile test"){
     CBCatalog catalog;
     catalog.addFile("../hygdata_v3.csv");
     catalog.makeFile("../outputData.json", 25);
-    REQUIRE(true);
+    REQUIRE(catalog.getName(1) == "Sol");
+    REQUIRE(catalog.getType(1) == "Star");
+    REQUIRE(catalog.getMag(1) == -26.7f);
+    REQUIRE(catalog.getRA(1) == 0.0f);
+    REQUIRE(catalog.getDec(1) == 0.0f);
+    REQUIRE(catalog.getSize() == 119614);
 }
 
 TEST_CASE("add file .json"){
     CBCatalog catalog;
     catalog.addFile("../deep-sky-objects.json");
-    REQUIRE(catalog.getSize() = 0);
-    //REQUIRE(catalog.getName(1) == "Sol");
+    REQUIRE(catalog.getSize() == 227285);
+    REQUIRE(catalog.getName(1) == "\"Coalsack\"");
+    REQUIRE(catalog.getType(1) == "\"DN\"");
+    REQUIRE(catalog.getMag(1) == 0.0f);
+    REQUIRE(catalog.getRA(1) == 12.85f);
+    REQUIRE(catalog.getDec(1) == -62.5f);
+    catalog.makeFile("../outputData.json", 25);
+    REQUIRE(catalog.getSize() == 227285);
+    REQUIRE(catalog.getName(1) == "\"Coalsack\"");
+    REQUIRE(catalog.getType(1) == "\"DN\"");
+    REQUIRE(catalog.getMag(1) == 0.0f);
+    REQUIRE(catalog.getRA(1) == 12.85f);
+    REQUIRE(catalog.getDec(1) == -62.5f);
 }

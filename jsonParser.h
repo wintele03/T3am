@@ -45,7 +45,7 @@ public:
             } 
         }
 
-    void filterJsonData() {
+    std::vector<std::vector<std::string>> filterJsonData() {
         std::vector<std::vector<std::string>> filteredData;
         std::vector<std::string> rowData;
         for (auto& data : elements) {
@@ -59,6 +59,7 @@ public:
             rowData.clear();
         }
         elements = filteredData;
+        return elements;
     }
 
     void printElements() {
@@ -74,6 +75,7 @@ public:
     void clearElements() {
         elements.clear();
     }
+    std::vector<std::vector<std::string>> getData(){return elements;}
 
 private:
     json j;
