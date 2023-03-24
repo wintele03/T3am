@@ -115,6 +115,6 @@ TEST_CASE("makeFile test"){
 TEST_CASE("add file .json"){
     CBCatalog catalog;
     catalog.addFile("../deep-sky-objects.json");
-    REQUIRE(catalog.getSize() = 0)
+    REQUIRE(catalog.getSize() = 0);
     //REQUIRE(catalog.getName(1) == "Sol");
 }
