@@ -14,6 +14,7 @@ public:
     jsonParser() = default;
     ~jsonParser() = default;
 
+
     std::vector<std::vector<std::string>> readJson(const std::string& filename) {
         // Read the JSON file into a json object
         std::ifstream input(filename);
@@ -28,6 +29,7 @@ public:
             }
             elements.push_back(rowData);
         }
+        //filterJsonData();
         return elements;
     }
 
@@ -42,6 +44,23 @@ public:
                 return false;
             } 
         }
+
+    void filterJsonData() {
+        std::vector<std::vector<std::string>> filteredData;
+        std::vector<std::string> rowData;
+        for (auto& data : elements) {
+            rowData.push_back(data[14]);
+            rowData.push_back(data[19]);
+            rowData.push_back(data[13]);
+            rowData.push_back(data[17]);
+            rowData.push_back(data[4]);
+
+            filteredData.push_back(rowData);
+            rowData.clear();
+        }
+        elements = filteredData;
+    }
+
     void printElements() {
         // Print the vector of vectors to confirm it contains the correct elements
         for (auto& rowData : elements) {
