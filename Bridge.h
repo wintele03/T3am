@@ -1,5 +1,5 @@
 #pragma once
-#include "CelestialObject_DataSource.h"
+#include "starCatalog/CelestialObject_DataSource.h"
 #include "CBCatalog.h"
 #include<string>
 class Bridge :public CelestialObject_DataSource

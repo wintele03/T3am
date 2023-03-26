@@ -108,6 +108,57 @@ target_link_libraries(CatalogTest PRIVATE input)
 target_link_libraries(CatalogTest PRIVATE Catch2::Catch2WithMain)
 target_link_libraries(CatalogTest PRIVATE nlohmann_json::nlohmann_json)
 
+find_package(OpenGL REQUIRED)
+link_libraries (${OPENGL_LIBRARY})
+
+add_subdirectory(${PROJECT_SOURCE_DIR}/starCatalog/glfw-master)
+
+include_directories(${CMAKE_SOURCE_DIR}/json/include)
+include_directories(${PROJECT_SOURCE_DIR}/starCatalog/glfw-master/include)
+message(STATUS "${GLFW_LIBRARIES}")
+set(GLFW_STATIC_LIBRARIES "${GLFW_LIBRARIES}")
+
+include_directories(${PROJECT_SOURCE_DIR}/starCatalog/imgui)
+
+add_executable( GUI
+
+  GUI_Run.cpp
+  starCatalog/CelestialObject_GUI.cpp
+  starCatalog/CelestialObject_GUI.h
+  starCatalog/CelestialObject_DataTester.h
+  starCatalog/CelestialObject_DataTester.cpp
+
+  Star.cpp
+  Star.h
+  Nebula.cpp
+  Nebula.h
+  Galaxy.cpp
+  Galaxy.h
+  CelestialObjects.cpp
+  CelestialObjects.h
+  CelestialObjectFactory.cpp
+  CelestialObjectFactory.h
+  CSVRead.cpp
+  CSVRead.h
+  fileInput.h
+  jsonParser.h
+  json/include/nlohmann/json.hpp
+
+starCatalog/IGuiInterface.h
+starCatalog/CelestialObject_GUIElements.h starCatalog/CelestialObject_GUIElements.cpp
+starCatalog/imgui/imgui.cpp starCatalog/imgui/imgui.h starCatalog/imgui/imconfig.h
+starCatalog/imgui/imgui_demo.cpp starCatalog/imgui/imgui_draw.cpp starCatalog/imgui/imgui_tables.cpp starCatalog/imgui/imgui_widgets.cpp
+starCatalog/imgui/imgui_impl_glfw.cpp starCatalog/imgui/imgui_impl_glfw.h starCatalog/imgui/imgui_impl_opengl3.cpp starCatalog/imgui/imgui_impl_opengl3.h
+starCatalog/CelestialObject_DataSource.h
+)
+target_link_libraries(CatalogTest PRIVATE Factory)
+target_link_libraries(CatalogTest PRIVATE Celestial_Objects)
+target_link_libraries(CatalogTest PRIVATE input)
+target_link_libraries(CatalogTest PRIVATE Catch2::Catch2WithMain)
+target_link_libraries(CatalogTest PRIVATE nlohmann_json::nlohmann_json)
+target_link_libraries (GUI ${GLEW_LIBRARIES})
+target_link_libraries (GUI glfw ${GLFW_STATIC_LIBRARIES})
+
 include(CTest)
 include(Catch)
 CATCH_DISCOVER_TESTS(test1)
