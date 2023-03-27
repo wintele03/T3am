@@ -1,3 +1,4 @@
+git cheackout master
 cd build
 cmake ..
 make -j
