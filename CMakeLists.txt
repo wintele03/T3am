@@ -125,8 +125,8 @@ add_executable( GUI
   GUI_Run.cpp
   starCatalog/CelestialObject_GUI.cpp
   starCatalog/CelestialObject_GUI.h
-  starCatalog/CelestialObject_DataTester.h
   starCatalog/CelestialObject_DataTester.cpp
+  starCatalog/CelestialObject_DataTester.h
 
   Bridge.cpp
   Bridge.h
