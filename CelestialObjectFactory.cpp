@@ -28,24 +28,25 @@ std::vector<CelestialObject> CelestialObjectFactory::convert(const std::vector<s
         }
         if (sRA == "null")
         {
-            RA = 999.0f;
+            RA = 0.0f;
         }
-        else if (sRA.find_first_of('.') != std::string::npos)
+        else
         {
             RA = std::stof(sRA);
         }
-        else{
-            RA = std::stod(sRA);
-        }
+
         if (sDec == "null")
         {
-            dec = 999.0f;
-        }
-        if (sDec.find_first_of('.') != std::string::npos){
-            dec = std::stof(sDec);
+            dec = 0.0f;
         }
         else{
-            dec = std::stod(sDec);
+            dec = std::stof(sDec);
+        }
+        if (name.find_first_of('\"') != std::string::npos){
+            name = name.substr(1, name.size()-2);
+        }
+           if (type.find_first_of('\"') != std::string::npos){
+            type = type.substr(1, type.size()-2);
         }
         add.push_back(CelestialObject(name, type, mag, RA, dec));
     }
