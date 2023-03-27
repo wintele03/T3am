@@ -67,23 +67,23 @@ void CBCatalog::makeFile(const std::string &fileName,const int &firstNum){
 
 
 
-int CBCatalog::getSize(){
+int CBCatalog::getSize() const{
     return minHeap.getUsedSize();
 }
 
-std::string CBCatalog::getName(int Idx){
+std::string CBCatalog::getName(int Idx) const{
 return minHeap[Idx].getName();
 }
-    std::string CBCatalog::getType(int Idx){
+    std::string CBCatalog::getType(int Idx) const{
 return minHeap[Idx].getType();
     }
-    float CBCatalog::getRA(int Idx){
+    float CBCatalog::getRA(int Idx) const{
 return minHeap[Idx].getRightAscension();
     }
-    float CBCatalog::getDec(int Idx){
+    float CBCatalog::getDec(int Idx) const{
 return minHeap[Idx].getDeclination();
     }
-    float CBCatalog::getMag(int Idx){
+    float CBCatalog::getMag(int Idx) const{
 return minHeap[Idx].getMag();
     }
 void CBCatalog::changeMag(int Idx, float nMag){

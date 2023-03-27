@@ -128,6 +128,10 @@ add_executable( GUI
   starCatalog/CelestialObject_DataTester.h
   starCatalog/CelestialObject_DataTester.cpp
 
+  Bridge.cpp
+  Bridge.h
+  CBCatalog.cpp
+  CBCatalog.h
   Star.cpp
   Star.h
   Nebula.cpp

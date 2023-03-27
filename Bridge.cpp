@@ -1,9 +1,9 @@
 #include "Bridge.h"
-#include "CelestialObject_DataSource.h"
+#include "starCatalog/CelestialObject_DataSource.h"
 #include "CBCatalog.h"
 #include <string>
 
-int Bridge::retrieveTotalNumber() const override{
+int Bridge::retrieveTotalNumber() const{
     return catalog.getSize();
 }
 std::string Bridge::retrieveName( int objectIndex ) const{
@@ -28,5 +28,5 @@ void Bridge::loadData( const std::string &filename ) {
     catalog.addFile(filename);
 }
 void Bridge::outputBrightObjects( const std::string &filename, int numberOfObjects ) {
-    catalog.makeFile(filename, numberofobjects);
+    catalog.makeFile(filename, numberOfObjects);
 }

@@ -18,9 +18,9 @@ int lastInsert;
     ~BinHeap() = default;
     void insert(T item);
     T remove();
-    int getSize();
-    int getUsedSize();
-    T operator[](int i);
+    int getSize() const;
+    int getUsedSize() const;
+    T operator[](int i) const;
     void rmIdx(int Idx);
 };
 template <typename T, typename Comparator>
@@ -95,16 +95,16 @@ void BinHeap<T, Comparator>::sinkDown(int Idx){
 }
 
 template <typename T, typename Comparator>
-int BinHeap<T,Comparator>::getSize(){
+int BinHeap<T,Comparator>::getSize() const{
     return heap.size();
 }
 
 template <typename T, typename Comparator>
-int BinHeap<T,Comparator>::getUsedSize(){
+int BinHeap<T,Comparator>::getUsedSize() const{
     return nextIdx -1;
 }
 template <typename T, typename Comparator>
-T BinHeap<T,Comparator>::operator[](int i){
+T BinHeap<T,Comparator>::operator[](int i) const{
     return heap[i];
 }
 
