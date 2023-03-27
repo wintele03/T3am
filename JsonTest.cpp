@@ -5,19 +5,23 @@
 int main()
 {
   jsonParser j;
-  if (j.isJson("../apple.json"))
+  if (j.isJson("../deep-sky-objects.json"))
   {
     std::cout << "file is json" << std::endl;
   }
-  j.readJson("../apple.json");
-    //jsonParser parser("../deep-sky-objects.json");
-    j.printElements();
+  //j.readJson("../apple.json");
+    j.readJson("../deep-sky-objects.json");
+    //j.printElements();
 
-    j.clearElements(); //clear data so that its not duplicated
+    //j.filterJsonData();
 
-    outputJson output;
-    output.writeFile("../outputData.json", j.readJson("../apple.json")); //writes file to "outputData.json"
+    //std::cout << "filtering elements..\n";
 
-    std::cout << "testing works!\n";
+    //j.printElements();
+
+    //j.clearElements(); //clear data so that its not duplicated
+
+    outputJson o;
+    o.writeFile("../outputData.json",  j.filterJsonData());
 
 }

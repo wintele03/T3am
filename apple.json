@@ -1,17 +1,68 @@
 [
     {
-        "fruit": "Apple",
-        "size": "Large",
-        "color": "Red"
-    },
-{
-    "fruit": "Banana",
-    "size": "Long",
-    "color": "Yellow"
-},
-{
-    "fruit": "Orange",
-    "size": "Mid",
-    "color": "Orange"
-}
+    "ra": 20.3036,
+    "dec": -45.7014,
+    "type": "Gxy",
+    "const": "-",
+    "mag": 15.12,
+    "name": null,
+    "rarad": 5.31548,
+    "decrad": -0.79764,
+    "id": 184465,
+    "r1": 0.89,
+    "r2": 0.78,
+    "angle": 42.7,
+    "dso_source": 3,
+    "id1": null,
+    "cat1": "ESO",
+    "id2": 64443,
+    "cat2": "PGC",
+    "dupid": null,
+    "dupcat": null,
+    "display_mag": null
+  },
+  {
+    "ra": 16.784,
+    "dec": 40.1439,
+    "type": "Gxy",
+    "const": "-",
+    "mag": 15.6,
+    "name": null,
+    "rarad": 4.39405,
+    "decrad": 0.7006439999999999,
+    "id": 186495,
+    "r1": 1.29,
+    "r2": 0.26,
+    "angle": 34.2,
+    "dso_source": 3,
+    "id1": 10550,
+    "cat1": "UGC",
+    "id2": 58975,
+    "cat2": "PGC",
+    "dupid": null,
+    "dupcat": null,
+    "display_mag": null
+  },
+  {
+    "ra": "ra",
+    "dec": "dec",
+    "type": "type",
+    "const": "const",
+    "mag": "mag",
+    "name": "name",
+    "rarad": "rarad",
+    "decrad": "decrad",
+    "id": "id",
+    "r1": "r1",
+    "r2": "r2",
+    "angle": "angle",
+    "dso_source": "dso_source",
+    "id1": "id1",
+    "cat1": "cat1",
+    "id2": "id2",
+    "cat2": "cat2",
+    "dupid": "dupid",
+    "dupcat": "dupcat",
+    "display_mag": "display_mag"
+  }
 ]

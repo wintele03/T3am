@@ -2,10 +2,12 @@
 #include "CelestialObjects.h"
 #include "BinHeap.h"
 #include "outputJson.h"
+#include "fileOutput.h"
 #include "fileInput.h"
 #include "jsonParser.h"
 #include "CSVRead.h"
 #include "CelestialObjectFactory.h"
+#include <vector>
 #include <memory>
 #include <string>
 
@@ -24,7 +26,6 @@ private:
     CSVRead CSV;
     CelestialObjectFactory CFactory;
     outputJson jOut;
-    //std::unique_ptr<fileOutput> output;
     int size;
     
 public:
@@ -35,14 +36,13 @@ public:
     int lastInsert;
     void addFile( const std::string &fileName);
     void makeFile(const std::string &fileName, const int &firstNum);
-    int getSize();
+    int getSize() const;
     void changeMag(int Idx, float nMag);
-    std::string getName(int Idx);
-    std::string getType(int Idx);
-    float getRA(int Idx);
-    float getDec(int Idx);
-    float getMag(int Idx);
-    float getMass(int Idx);
-    void rmIdx(int Idx);
+    std::string getName(int Idx) const;
+    std::string getType(int Idx) const;
+    float getRA(int Idx) const;
+    float getDec(int Idx) const;
+    float getMag(int Idx) const;
+    void rmIdx(int Idx) const;
 };
 
