@@ -10,7 +10,7 @@ if (MSVC)
   add_compile_options(/fsanitize=address)
 
 else()
-  add_compile_options(-Wall -Wextra -pedantic)
+  add_compile_options(-Wall -Wextra)
   add_compile_options(-g -fsanitize=address)
   add_link_options(-g -fsanitize=address)
 endif()
