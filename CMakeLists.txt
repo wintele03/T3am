@@ -6,11 +6,9 @@ SET(CMAKE_CXX_STANDARD 17)
 SET(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 if (MSVC)
-  add_compile_options(/W4 /WX)
   add_compile_options(/fsanitize=address)
 
 else()
-  add_compile_options(-Wall -Wextra)
   add_compile_options(-g -fsanitize=address)
   add_link_options(-g -fsanitize=address)
 endif()

@@ -31,7 +31,7 @@ BinHeap<T, Comparator>::BinHeap()
 template <typename T, typename Comparator>
 void BinHeap<T, Comparator>::insert(T item){
     if (heap.size() <= (long unsigned int)nextIdx){
-        auto Size = heap.size() * 2;
+        auto Size = heap.size() * 1.2;
         heap.resize(Size);
     }
     heap[nextIdx] = item;

@@ -59,7 +59,7 @@ TEST_CASE("size increase"){
         heap.insert(i);
     }
     auto Size = heap.getSize();
-    REQUIRE( Size == 256);
+    REQUIRE( Size == 219);
 
 }
 TEST_CASE("remove by index"){
