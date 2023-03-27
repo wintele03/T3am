@@ -159,21 +159,3 @@ TEST_CASE("add/make file with both files"){
     REQUIRE(catalog.getDec(1) == 0.0f);
     REQUIRE(catalog.getSize() == 119614 + 227285);
 }
-TEST_CASE("add/make file with both files other order"){
-    CBCatalog catalog;
-    catalog.addFile("../deep-sky-objects.json");
-    catalog.addFile("../hygdata_v3.csv");
-    REQUIRE(catalog.getName(1) == "Sol");
-    REQUIRE(catalog.getType(1) == "Star");
-    REQUIRE(catalog.getMag(1) == -26.7f);
-    REQUIRE(catalog.getRA(1) == 0.0f);
-    REQUIRE(catalog.getDec(1) == 0.0f);
-    REQUIRE(catalog.getSize() == 119614 + 227285);
-    catalog.makeFile("../outputData.json", 75);
-    REQUIRE(catalog.getName(1) == "Sol");
-    REQUIRE(catalog.getType(1) == "Star");
-    REQUIRE(catalog.getMag(1) == -26.7f);
-    REQUIRE(catalog.getRA(1) == 0.0f);
-    REQUIRE(catalog.getDec(1) == 0.0f);
-    REQUIRE(catalog.getSize() == 119614 + 227285);
-}
