@@ -6,6 +6,7 @@ This project, written in C++,  can read in csv and json files and convert the da
 
 After this functionality was complete, we were given a premade GUI and integrated that interface with our existing back end code.
 
+## Below is the provided README
 ## Building the Code
 
 ### Linux and macOS
