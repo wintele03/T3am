@@ -1,5 +1,11 @@
 # Star Catalog Project
 
+## Overview
+
+This project, written in C++,  can read in csv and json files and convert the data into various types of celestial objects: stars, galaxies, nebulae, etc. After forming the objects, they are sorted by magnitude(relative brightness) using a binary heap data structure. 
+
+After this functionality was complete, we were given a premade GUI and integrated that interface with our existing back end code.
+
 ## Building the Code
 
 ### Linux and macOS
